@@ -11,10 +11,12 @@ import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
 import { loadFont as loadCaveat } from "@remotion/google-fonts/Caveat";
 import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
 import {
-  ChaayosSignPlaque,
   ChaiEngraving,
-  HandwrittenNoteCard,
-  KdsTicketSticker,
+  ChapterPlaque,
+  LiveKdsOrderCard,
+  NostalgicNoteCard,
+  TactileGrainOverlay,
+  ThermalReceiptRush,
 } from "./components/Stickers";
 
 const { fontFamily: antonFont } = loadAnton("normal", {
@@ -31,9 +33,9 @@ const { fontFamily: montserratFont } = loadMontserrat("normal", {
 });
 
 const BG_WHITE = "#FCFCFC";
-const BG_NAVY = "#0B1334";
-const BG_ORANGE = "#F76D00";
-const INK_NAVY = "#1D2B42";
+const SLATE_NAVY = "#0F1B33";
+const WARM_AMBER = "#E86F1F";
+const INK_NAVY = "#1B253B";
 
 interface PhotoBoxProps {
   src: string;
@@ -89,16 +91,51 @@ const PhotoBox: React.FC<PhotoBoxProps> = ({
   );
 };
 
+const KdsScreenLiveOverlay: React.FC<{ progress: number }> = ({ progress }) => {
+  const glareX = interpolate(progress, [0, 1], [-120, 140]);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "none",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage:
+            "repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 2px, transparent 2px, transparent 5px)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: "-20%",
+          bottom: "-20%",
+          left: `${glareX}%`,
+          width: "35%",
+          background:
+            "linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent)",
+          transform: "skewX(-18deg)",
+        }}
+      />
+    </div>
+  );
+};
+
 export const LetItRipComposition: React.FC = () => {
   const frame = useCurrentFrame(); // 0..455 at 30fps (15.20s)
 
-  // Scene 1: f=0..26 (Opening kitchen action cuts)
+  // ACT 1 (Early Days): f=0..26 — Morning Stock Run (p12) -> Looking at KDS (p25)
   const renderScene1 = () => {
     if (frame > 26) return null;
     const isSecondShot = frame >= 9;
     const zoom = isSecondShot
-      ? interpolate(frame, [9, 26], [1.0, 1.07])
-      : interpolate(frame, [0, 8], [1.0, 1.03]);
+      ? interpolate(frame, [9, 26], [1.0, 1.05])
+      : interpolate(frame, [0, 8], [1.0, 1.04]);
     return (
       <AbsoluteFill
         style={{
@@ -108,25 +145,24 @@ export const LetItRipComposition: React.FC = () => {
         }}
       >
         <PhotoBox
-          src={isSecondShot ? "p12.jpg" : "p25.jpg"}
+          src={isSecondShot ? "p25.jpg" : "p12.jpg"}
           width={800}
           height={540}
           scale={zoom}
-          objectPosition={isSecondShot ? "50% 58%" : "50% 84%"}
-          filter="contrast(1.06) saturate(1.05)"
+          objectPosition={isSecondShot ? "50% 84%" : "50% 58%"}
+          filter="contrast(1.06) saturate(1.04)"
         />
       </AbsoluteFill>
     );
   };
 
-  // Frame 27, 134, 174, 261: 1-frame pure white flashes
-  // Scene 2: f=28..48 (EVERY / SECOND / COUNTS kinetic slam)
+  // SCENE 2: f=28..48 — WHO / ORDERED / THIS kinetic slam
   const renderScene2 = () => {
     if (frame < 28 || frame > 48) return null;
     const words: Array<{ text: string; start: number; viewBox: string }> = [
-      { text: "EVERY", start: 28, viewBox: "0 0 218 108" },
-      { text: "SECOND", start: 32, viewBox: "0 0 278 108" },
-      { text: "COUNTS", start: 35, viewBox: "0 0 288 108" },
+      { text: "WHO", start: 28, viewBox: "0 0 182 108" },
+      { text: "ORDERED", start: 32, viewBox: "0 0 322 108" },
+      { text: "THIS", start: 35, viewBox: "0 0 178 108" },
     ];
 
     return (
@@ -175,7 +211,8 @@ export const LetItRipComposition: React.FC = () => {
     );
   };
 
-  // Scene 3 & 4: f=49..115 (Snap expand + 3 pop-in stickers + deconstruct + cafe reveal)
+  // ACT 2 (Flashback Collage): f=49..115
+  // KDS Rush -> Real Cup Cutout -> Memory Ticket -> "THOSE DAYS" Plaque -> Night Walk Alley (p21)
   const renderScene3And4 = () => {
     if (frame < 49 || frame > 115) return null;
 
@@ -185,7 +222,7 @@ export const LetItRipComposition: React.FC = () => {
     const showTicket = frame >= 68 && frame <= 91;
     const showPlaque = frame >= 72 && frame <= 115;
     const plaqueCentered = frame >= 98;
-    const showStorefront = frame >= 104;
+    const showNightWalk = frame >= 104;
 
     const mainW = isBigPhoto ? 908 : 562;
     const mainH = isBigPhoto ? 1190 : 730;
@@ -198,70 +235,75 @@ export const LetItRipComposition: React.FC = () => {
           alignItems: "center",
         }}
       >
-        {/* Storefront photo expanding behind centered plaque at f=104..115 */}
-        {showStorefront && (
+        {/* Warm night street walk after shift (p21) expanding behind plaque */}
+        {showNightWalk && (
           <PhotoBox
-            src="p13.jpg"
+            src="p21.jpg"
             width={820}
             height={576}
-            scale={interpolate(frame, [104, 115], [1.0, 1.05])}
-            objectPosition="50% 40%"
-            filter="contrast(1.06)"
+            scale={interpolate(frame, [104, 115], [1.0, 1.06])}
+            objectPosition="50% 62%"
+            filter="contrast(1.08) saturate(1.05)"
           />
         )}
 
-        {/* KDS Priority Screen photo (small f=49..55 -> big f=56..80) */}
+        {/* Live KDS Priority Screen (small f=49..55 -> big f=56..80) */}
         {showMainPhoto && (
-          <PhotoBox
-            src="p03.jpg"
-            width={mainW}
-            height={mainH}
-            objectPosition="50% 45%"
-            filter="contrast(1.08) saturate(1.08)"
-          />
-        )}
-
-        {/* Top sticker: Real Strawberry Shake photo badge (no painted bottle) */}
-        {showCup && (
-          <div
-            style={{
-              position: "absolute",
-              top: 86,
-              left: "50%",
-              transform: `translateX(-50%) rotate(-3deg) scale(${
-                frame === 64 ? 1.08 : 1
-              })`,
-              boxShadow: "0 14px 30px rgba(0,0,0,0.3)",
-              border: "8px solid #FFFFFF",
-              borderRadius: 14,
-              overflow: "hidden",
-            }}
-          >
+          <div style={{ position: "relative" }}>
             <PhotoBox
-              src="p17.jpg"
-              width={235}
-              height={295}
-              objectPosition="45% 42%"
-              scale={1.08}
+              src="p03.jpg"
+              width={mainW}
+              height={mainH}
+              objectPosition="50% 45%"
+              filter="contrast(1.08) saturate(1.1)"
+            />
+            <KdsScreenLiveOverlay
+              progress={interpolate(frame, [49, 80], [0, 1])}
             />
           </div>
         )}
 
-        {/* Middle sticker: KDS Order Ticket */}
+        {/* Top sticker: Real transparent cup cutout */}
+        {showCup && (
+          <div
+            style={{
+              position: "absolute",
+              top: 66,
+              left: "50%",
+              transform: `translateX(-50%) rotate(-4deg) scale(${
+                frame === 64 ? 1.1 : 1.0
+              })`,
+              filter: "drop-shadow(0px 18px 24px rgba(0,0,0,0.32))",
+            }}
+          >
+            <Img
+              src={staticFile("photos/p11_cutout.png")}
+              style={{
+                width: 220,
+                height: "auto",
+                display: "block",
+              }}
+            />
+          </div>
+        )}
+
+        {/* Middle sticker: Ticking order memory */}
         {showTicket && (
           <div
             style={{
               position: "absolute",
               top: "50%",
               left: "50%",
-              transform: `translate(-50%, -50%) scale(${frame === 68 ? 1.08 : 1})`,
+              transform: `translate(-50%, -50%) scale(${
+                frame === 68 ? 1.08 : 1
+              })`,
             }}
           >
-            <KdsTicketSticker />
+            <LiveKdsOrderCard localFrame={frame - 68} />
           </div>
         )}
 
-        {/* Bottom -> Centered sticker: The Original Chaayos Plaque */}
+        {/* Bottom -> Centered sticker: "CHAPTER ONE / THOSE DAYS" */}
         {showPlaque && (
           <div
             style={{
@@ -273,14 +315,14 @@ export const LetItRipComposition: React.FC = () => {
               })`,
             }}
           >
-            <ChaayosSignPlaque />
+            <ChapterPlaque />
           </div>
         )}
       </AbsoluteFill>
     );
   };
 
-  // Scene 5: f=116..133 (Deep Navy Mat Double Shrink)
+  // SCENE 5: f=116..133 — Deep Slate Navy Mat + Mirror Fit Before/After Shift (p02)
   const renderScene5 = () => {
     if (frame < 116 || frame > 133) return null;
     const showPhoto = frame >= 120;
@@ -298,19 +340,22 @@ export const LetItRipComposition: React.FC = () => {
           style={{
             width: 994,
             height: 1460,
-            backgroundColor: BG_NAVY,
+            backgroundColor: SLATE_NAVY,
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
+            position: "relative",
+            overflow: "hidden",
           }}
         >
+          <TactileGrainOverlay opacity={0.14} />
           {showPhoto && (
             <PhotoBox
               src="p02.jpg"
               width={isShrunk ? 540 : 880}
               height={isShrunk ? 750 : 1240}
               objectPosition="50% 35%"
-              filter="contrast(1.06)"
+              filter="contrast(1.06) saturate(0.95)"
             />
           )}
         </div>
@@ -318,11 +363,14 @@ export const LetItRipComposition: React.FC = () => {
     );
   };
 
-  // Scene 6: f=135..173 (Wide moody prep detail strip with subtle continuous motion)
+  // SCENE 6: f=135..173 — Kitchen Line Rush (p27) -> Scrolling Receipt Memory
   const renderScene6 = () => {
     if (frame < 135 || frame > 173) return null;
+
+    const showReceiptRush = frame >= 156;
     const zoom = interpolate(frame, [135, 173], [1.02, 1.12]);
     const panX = interpolate(frame, [135, 173], [-12, 14]);
+
     return (
       <AbsoluteFill
         style={{
@@ -338,17 +386,29 @@ export const LetItRipComposition: React.FC = () => {
           scale={zoom}
           translateX={panX}
           objectPosition="52% 55%"
-          filter="contrast(1.18) brightness(0.92)"
+          filter={
+            showReceiptRush
+              ? "contrast(1.2) brightness(0.45) blur(2px)"
+              : "contrast(1.16) brightness(0.94)"
+          }
         />
+
+        {showReceiptRush && (
+          <div style={{ position: "absolute" }}>
+            <ThermalReceiptRush
+              progress={interpolate(frame, [156, 173], [0, 1])}
+            />
+          </div>
+        )}
       </AbsoluteFill>
     );
   };
 
-  // Scene 7: f=175..220 (Prep counter -> inset KDS -> inset Note -> Isolated Note)
+  // SCENE 7: f=175..220 — Cafe Glass Reflection (p20) + Street (p16) -> Handwritten Note
   const renderScene7 = () => {
     if (frame < 175 || frame > 220) return null;
     const showCounterBg = frame <= 205;
-    const showInsetKds = frame >= 178 && frame <= 193;
+    const showInsetStreet = frame >= 178 && frame <= 193;
     const showNoteCard = frame >= 194;
     const noteIsolated = frame >= 206;
 
@@ -370,11 +430,11 @@ export const LetItRipComposition: React.FC = () => {
           />
         )}
 
-        {showInsetKds && (
+        {showInsetStreet && (
           <div
             style={{
               position: "absolute",
-              boxShadow: "0 18px 40px rgba(0,0,0,0.4)",
+              boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
               border: "6px solid #141414",
             }}
           >
@@ -383,7 +443,7 @@ export const LetItRipComposition: React.FC = () => {
               width={560}
               height={390}
               objectPosition="50% 62%"
-              filter="contrast(1.08) saturate(1.1)"
+              filter="contrast(1.08) saturate(1.12)"
             />
           </div>
         )}
@@ -392,17 +452,17 @@ export const LetItRipComposition: React.FC = () => {
           <div
             style={{
               position: "absolute",
-              transform: `scale(${noteIsolated ? 1.0 : 1.06})`,
+              transform: `scale(${noteIsolated ? 1.0 : 1.05})`,
             }}
           >
-            <HandwrittenNoteCard fontFamily={caveatFont} />
+            <NostalgicNoteCard fontFamily={caveatFont} />
           </div>
         )}
       </AbsoluteFill>
     );
   };
 
-  // Scene 8: f=221..260 (Vibrant Orange #F76D00 Split Screen)
+  // SCENE 8: f=221..260 — Warm Amber Split-Screen of the Crew (p04 + p07)
   const renderScene8 = () => {
     if (frame < 221 || frame > 260) return null;
     const showTop = frame >= 225 && frame <= 251;
@@ -416,17 +476,18 @@ export const LetItRipComposition: React.FC = () => {
           alignItems: "center",
         }}
       >
-        {/* Solid vibrant orange backing card */}
         <div
           style={{
             width: 930,
             height: 690,
-            backgroundColor: BG_ORANGE,
+            backgroundColor: WARM_AMBER,
             position: "relative",
+            overflow: "hidden",
           }}
-        />
+        >
+          <TactileGrainOverlay opacity={0.14} />
+        </div>
 
-        {/* Top panel (slightly overhanging top of orange card, orange borders left/right) */}
         {showTop && (
           <div
             style={{
@@ -437,17 +498,17 @@ export const LetItRipComposition: React.FC = () => {
             }}
           >
             <PhotoBox
-              src="p27.jpg"
+              src="p04.jpg"
               width={780}
               height={430}
-              scale={interpolate(frame, [225, 251], [1.02, 1.09])}
-              objectPosition="50% 42%"
+              flipX
+              scale={interpolate(frame, [225, 251], [1.01, 1.08])}
+              objectPosition="50% 45%"
               filter="contrast(1.1) saturate(1.1)"
             />
           </div>
         )}
 
-        {/* Bottom panel */}
         {showBottom && (
           <div
             style={{
@@ -458,12 +519,11 @@ export const LetItRipComposition: React.FC = () => {
             }}
           >
             <PhotoBox
-              src="p04.jpg"
+              src="p07.jpg"
               width={780}
               height={435}
-              flipX
               scale={interpolate(frame, [229, 257], [1.0, 1.07])}
-              objectPosition="50% 52%"
+              objectPosition="50% 42%"
               filter="contrast(1.08) saturate(1.1)"
             />
           </div>
@@ -472,12 +532,11 @@ export const LetItRipComposition: React.FC = () => {
     );
   };
 
-  // Scene 9 & 10: f=262..351 (Small moody portrait -> Sepia Big Day duo -> Victory shot)
+  // ACT 3 (The Memories): f=262..351 — Quiet Moment (p26) -> Sepia Big Day (p30) -> Laughing (p29)
   const renderScene9And10 = () => {
     if (frame < 262 || frame > 351) return null;
 
     if (frame <= 302) {
-      // Small moody portrait centered
       const zoom = interpolate(frame, [262, 302], [1.0, 1.08]);
       return (
         <AbsoluteFill
@@ -500,7 +559,6 @@ export const LetItRipComposition: React.FC = () => {
     }
 
     if (frame <= 309) {
-      // Sepia / warm monochrome duo holding "Big Day SALE" sign (p30)
       return (
         <AbsoluteFill
           style={{
@@ -521,12 +579,9 @@ export const LetItRipComposition: React.FC = () => {
       );
     }
 
-    // f=310..351: High-energy kitchen celebration (p29) with beat-synced zoom punch
     const zoom = interpolate(frame, [310, 351], [1.0, 1.1]);
     const tilt =
-      frame >= 325
-        ? Math.sin((frame - 325) * 0.45) * 1.2
-        : 0;
+      frame >= 325 ? Math.sin((frame - 325) * 0.45) * 1.2 : 0;
 
     return (
       <AbsoluteFill
@@ -550,7 +605,7 @@ export const LetItRipComposition: React.FC = () => {
     );
   };
 
-  // Scene 11 & 12: f=352..390 (Real Chaayos cup photo scale-up -> KDS ticket -> Giant receipt roll)
+  // SCENE 11 & 12: f=352..390 — Real Shake Cutout -> Scuffed Shift Shoes (p19) -> Giant Receipt (p28)
   const renderScene11And12 = () => {
     if (frame < 352 || frame > 390) return null;
 
@@ -567,18 +622,16 @@ export const LetItRipComposition: React.FC = () => {
           <div
             style={{
               transform: `scale(${stepScale})`,
-              boxShadow: "0 18px 34px rgba(0,0,0,0.18)",
-              borderRadius: 12,
-              overflow: "hidden",
+              filter: "drop-shadow(0px 22px 26px rgba(0,0,0,0.2))",
             }}
           >
-            <PhotoBox
-              src="p11.jpg"
-              width={290}
-              height={365}
-              objectPosition="50% 50%"
-              scale={1.15}
-              filter="contrast(1.08) saturate(1.08)"
+            <Img
+              src={staticFile("photos/p17_cutout.png")}
+              style={{
+                width: 265,
+                height: "auto",
+                display: "block",
+              }}
             />
           </div>
         </AbsoluteFill>
@@ -586,7 +639,7 @@ export const LetItRipComposition: React.FC = () => {
     }
 
     if (frame <= 372) {
-      // KDS Screen showing "Strawberry Shake 1" at top
+      // Scuffed white sneakers after long shifts on the floor (p19)
       return (
         <AbsoluteFill
           style={{
@@ -596,18 +649,17 @@ export const LetItRipComposition: React.FC = () => {
           }}
         >
           <PhotoBox
-            src="p24.jpg"
+            src="p19.jpg"
             width={950}
             height={730}
-            scale={1.06}
-            objectPosition="52% 28%"
-            filter="contrast(1.12)"
+            scale={1.04}
+            objectPosition="50% 55%"
+            filter="contrast(1.1) saturate(0.9)"
           />
         </AbsoluteFill>
       );
     }
 
-    // f=373..390: Holding up the giant receipt roll in kitchen (p28)
     const zoom = interpolate(frame, [373, 390], [1.0, 1.08]);
     return (
       <AbsoluteFill
@@ -629,7 +681,7 @@ export const LetItRipComposition: React.FC = () => {
     );
   };
 
-  // Scene 13: f=391..455 (Engraved Chai Kettle & Kulhad + Title Lockup Finale)
+  // SCENE 13: f=391..455 — Vintage Kettle Engraving -> Personal "LET IT RIP" Finale
   const renderScene13 = () => {
     if (frame < 391) return null;
 
@@ -639,9 +691,7 @@ export const LetItRipComposition: React.FC = () => {
 
     const showTitle = frame >= 420;
     const titleOpacity =
-      frame < 424
-        ? interpolate(frame, [420, 424], [0, 1])
-        : 1;
+      frame < 424 ? interpolate(frame, [420, 424], [0, 1]) : 1;
     const titleScale = frame >= 444 ? 1.24 : 0.86;
 
     return (
@@ -676,27 +726,31 @@ export const LetItRipComposition: React.FC = () => {
               style={{
                 fontFamily: montserratFont,
                 fontWeight: 800,
-                fontSize: 40,
-                letterSpacing: 12,
+                fontSize: 28,
+                letterSpacing: 13,
                 lineHeight: 1,
-                marginBottom: 4,
+                marginBottom: 8,
+                color: WARM_AMBER,
+                textShadow: showEngraving
+                  ? "0 2px 12px rgba(255,255,255,0.9)"
+                  : "none",
               }}
             >
-              THE
+              PERMANENTLY
             </div>
             <div
               style={{
                 fontFamily: montserratFont,
                 fontWeight: 900,
-                fontSize: 122,
+                fontSize: 98,
                 letterSpacing: -2,
-                lineHeight: 0.92,
+                lineHeight: 0.94,
                 textShadow: showEngraving
                   ? "0 4px 18px rgba(255,255,255,0.9)"
                   : "none",
               }}
             >
-              CHAAYOS
+              CLOCKED OUT
             </div>
           </div>
         )}

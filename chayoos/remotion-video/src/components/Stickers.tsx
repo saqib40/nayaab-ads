@@ -1,213 +1,289 @@
 import React from "react";
 
 /**
- * Layered Chaayos Iced Matcha-Strawberry Cup cutout sticker (inspired by p11).
+ * Subtle tactile film-grain / paper overlay for color mats.
  */
-export const ChaayosCupSticker: React.FC<{ style?: React.CSSProperties }> = ({
-  style,
+export const TactileGrainOverlay: React.FC<{ opacity?: number }> = ({
+  opacity = 0.08,
 }) => (
   <svg
-    viewBox="0 0 260 360"
     style={{
-      filter: "drop-shadow(0px 12px 18px rgba(0,0,0,0.28))",
-      ...style,
+      position: "absolute",
+      inset: 0,
+      width: "100%",
+      height: "100%",
+      pointerEvents: "none",
+      opacity,
+      mixBlendMode: "overlay",
     }}
   >
-    {/* Straw */}
-    <path
-      d="M118 14 L138 112 L160 108 L142 10 Z"
-      fill="#EFE6DE"
-      stroke="#CFC2B8"
-      strokeWidth="2"
-    />
-    {/* Cup body */}
-    <path
-      d="M54 136 L76 320 C78 334 182 334 184 320 L206 136 Z"
-      fill="#D78E8B"
-    />
-    {/* Matcha top layer */}
-    <path
-      d="M54 136 L65 224 C95 232 165 228 195 222 L206 136 Z"
-      fill="#435C22"
-    />
-    {/* Matcha foam */}
-    <ellipse cx="130" cy="144" rx="73" ry="12" fill="#5A7532" />
-    {/* Cup highlights & doodles */}
-    <path
-      d="M78 286 Q95 280 112 286 T146 286 T180 286"
-      fill="none"
-      stroke="rgba(255,255,255,0.55)"
-      strokeWidth="2.5"
-    />
-    <text
-      x="130"
-      y="256"
-      textAnchor="middle"
-      fill="#FFFFFF"
-      fontFamily="Georgia, serif"
-      fontWeight="700"
-      fontStyle="italic"
-      fontSize="30"
-      letterSpacing="-0.5"
-    >
-      Chaayos
-    </text>
-    {/* White dome lid */}
-    <path
-      d="M44 128 C44 106 216 106 216 128 L212 142 C180 152 80 152 48 142 Z"
-      fill="#F7F7F5"
-      stroke="#DADAD4"
-      strokeWidth="2.5"
-    />
-    <ellipse
-      cx="130"
-      cy="126"
-      rx="88"
-      ry="13"
-      fill="#FFFFFF"
-      stroke="#D5D5CE"
-      strokeWidth="2"
-    />
-    {/* Straw spout */}
-    <path
-      d="M115 118 L122 96 L152 96 L158 118 Z"
-      fill="#F2F2EE"
-      stroke="#D5D5CE"
-      strokeWidth="2"
-    />
+    <filter id="nostalgiaGrain">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.82"
+        numOctaves="3"
+        stitchTiles="stitch"
+      />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#nostalgiaGrain)" />
   </svg>
 );
 
 /**
- * Tactile Kitchen Order Ticket sticker (data from p24).
+ * Live-ticking Kitchen Order Ticket memory (real items from p24).
  */
-export const KdsTicketSticker: React.FC<{ style?: React.CSSProperties }> = ({
-  style,
-}) => (
-  <div
-    style={{
-      width: 240,
-      backgroundColor: "#EEF3FA",
-      border: "3px solid #1C2733",
-      borderRadius: 6,
-      padding: "14px 16px",
-      fontFamily: "'Courier New', Courier, monospace",
-      color: "#141D28",
-      boxShadow: "0 14px 28px rgba(0,0,0,0.34)",
-      transform: "rotate(-2.5deg)",
-      ...style,
-    }}
-  >
+export const LiveKdsOrderCard: React.FC<{
+  localFrame: number;
+  style?: React.CSSProperties;
+}> = ({ localFrame, style }) => {
+  const seconds = 20 + Math.floor(localFrame / 8);
+  const activeRow = Math.floor(localFrame / 5) % 5;
+  const items: Array<[string, string]> = [
+    ["Strawberry Shake", "1"],
+    ["Samosa Matar Chaat", "1"],
+    ["Palak Patta Crispies", "1"],
+    ["Vada Pav", "2"],
+    ["Cheese Masala Maggi", "1"],
+  ];
+
+  return (
     <div
       style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        borderBottom: "2px dashed #517096",
-        paddingBottom: 6,
-        marginBottom: 8,
-        fontWeight: 800,
-        fontSize: 16,
-        color: "#0D47A1",
+        width: 268,
+        backgroundColor: "#EBF2FC",
+        border: "3.5px solid #142235",
+        borderRadius: 8,
+        padding: "14px 16px",
+        fontFamily: "'Courier New', Courier, monospace",
+        color: "#111A24",
+        boxShadow: "0 16px 32px rgba(0,0,0,0.38)",
+        transform: "rotate(-2.2deg)",
+        ...style,
       }}
     >
-      <span>TOKEN #08</span>
-      <span>00:22</span>
-    </div>
-    {[
-      ["Strawberry Shake", "1"],
-      ["Samosa Chaat", "1"],
-      ["Palak Crispies", "1"],
-      ["Vada Pav", "2"],
-      ["Masala Maggi", "1"],
-    ].map(([item, qty]) => (
       <div
-        key={item}
         style={{
           display: "flex",
           justifyContent: "space-between",
-          fontSize: 14,
-          fontWeight: 700,
-          lineHeight: 1.55,
-          color: "#B71C1C",
+          alignItems: "center",
+          borderBottom: "2px dashed #4E6E96",
+          paddingBottom: 6,
+          marginBottom: 8,
+          fontWeight: 900,
+          fontSize: 16,
+          color: "#0D47A1",
         }}
       >
-        <span>{item}</span>
-        <span style={{ color: "#111" }}>{qty}</span>
+        <span>TOKEN #08</span>
+        <span
+          style={{
+            backgroundColor: "#0D47A1",
+            color: "#FFF",
+            padding: "1px 6px",
+            borderRadius: 4,
+            fontSize: 14,
+          }}
+        >
+          00:{String(seconds).padStart(2, "0")}
+        </span>
       </div>
-    ))}
-    <div
-      style={{
-        marginTop: 8,
-        paddingTop: 5,
-        borderTop: "2px solid #1C6B3A",
-        fontSize: 11,
-        fontWeight: 800,
-        letterSpacing: 0.6,
-        color: "#1C6B3A",
-        textAlign: "center",
-      }}
-    >
-      DINE IN + DELIVERY
+      {items.map(([item, qty], idx) => {
+        const isHot = idx === activeRow;
+        return (
+          <div
+            key={item}
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              fontSize: 13.5,
+              fontWeight: 800,
+              lineHeight: 1.55,
+              padding: "1px 5px",
+              borderRadius: 3,
+              backgroundColor: isHot ? "#FFE0B2" : "transparent",
+              color: isHot ? "#9A1B0D" : "#B71C1C",
+            }}
+          >
+            <span>{item}</span>
+            <span style={{ color: "#111" }}>{qty}</span>
+          </div>
+        );
+      })}
+      <div
+        style={{
+          marginTop: 8,
+          paddingTop: 5,
+          borderTop: "2px solid #1B253B",
+          fontSize: 11,
+          fontWeight: 800,
+          letterSpacing: 0.7,
+          color: "#1B253B",
+          textAlign: "center",
+        }}
+      >
+        LATE SHIFT • GODSPEED
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 /**
- * Vintage corrugated sign plaque inspired by "The Original Beef of Chicagoland".
+ * Rapidly scrolling thermal receipt rush (a flash of endless shift tickets, not a brand ad).
  */
-export const ChaayosSignPlaque: React.FC<{ style?: React.CSSProperties }> = ({
+export const ThermalReceiptRush: React.FC<{
+  progress: number; // 0..1
+}> = ({ progress }) => {
+  const lines = [
+    "LATE SHIFT • TICKET ROLL",
+    "------------------------------",
+    "TOKEN #08  1x BUN SAMOSA",
+    "TOKEN #09  2x VADA PAV",
+    "TOKEN #10-99: GOOD LUCK",
+    "------------------------------",
+    "  1x STRAWBERRY SHAKE",
+    "  1x SAMOSA MATAR CHAAT",
+    "  1x PALAK PATTA CRISPIES",
+    "  1x EXTRA ONION (WHY?)",
+    "  1x CHEESE MASALA MAGGI",
+    "  1x CHICKEN TIKKA ROLL",
+    "------------------------------",
+    "TOTAL STEPS: 41,200",
+    "EST. RECOVERY: 3 BUSINESS YRS",
+    "------------------------------",
+    "CLOCKED OUT FOR GOOD.",
+    "LET IT RIP.",
+  ];
+  const scrollY = -progress * 420;
+
+  return (
+    <div
+      style={{
+        width: 390,
+        height: 760,
+        backgroundColor: "#FAF7EE",
+        borderLeft: "2px solid #D8D2C5",
+        borderRight: "2px solid #D8D2C5",
+        boxShadow: "0 24px 55px rgba(0,0,0,0.45)",
+        overflow: "hidden",
+        position: "relative",
+        padding: "0 26px",
+        fontFamily: "'Courier New', Courier, monospace",
+        color: "#1F1E1C",
+      }}
+    >
+      <div
+        style={{
+          transform: `translateY(${scrollY}px)`,
+          paddingTop: 40,
+        }}
+      >
+        {[...lines, ...lines].map((line, i) => {
+          const isBold =
+            line.includes("SHIFT") ||
+            line.includes("TOKEN") ||
+            line.includes("CLOCKED") ||
+            line.includes("LET IT RIP");
+          return (
+            <div
+              key={`${i}-${line}`}
+              style={{
+                fontSize: isBold ? 21 : 18,
+                fontWeight: isBold ? 900 : 700,
+                lineHeight: 1.75,
+                letterSpacing: isBold ? 0.8 : 0.2,
+                color: line.includes("CLOCKED")
+                  ? "#1B253B"
+                  : line.includes("PRIORITY") || line.includes("LET IT RIP")
+                    ? "#B71C1C"
+                    : "#222",
+              }}
+            >
+              {line}
+            </div>
+          );
+        })}
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 36,
+          background:
+            "linear-gradient(to bottom, rgba(235,230,218,0.95), transparent)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 44,
+          background:
+            "linear-gradient(to top, rgba(235,230,218,0.95), transparent)",
+        }}
+      />
+    </div>
+  );
+};
+
+/**
+ * Vintage worn plaque framing this personal chapter (not a brand sign).
+ */
+export const ChapterPlaque: React.FC<{ style?: React.CSSProperties }> = ({
   style,
 }) => (
   <div
     style={{
-      width: 400,
+      width: 420,
       backgroundColor: "#F3EED3",
       backgroundImage:
         "repeating-linear-gradient(90deg, rgba(0,0,0,0.035) 0px, rgba(0,0,0,0.035) 2px, transparent 2px, transparent 10px)",
-      border: "5px solid #163C32",
+      border: "6px solid #1C283B",
       outline: "3px solid #F3EED3",
-      boxShadow: "0 12px 26px rgba(0,0,0,0.28)",
+      boxShadow: "0 14px 30px rgba(0,0,0,0.3)",
       padding: "16px 22px",
       textAlign: "center",
-      color: "#123A30",
+      color: "#1C283B",
       ...style,
     }}
   >
     <div
       style={{
-        border: "2px solid #163C32",
+        border: "2.5px solid #1C283B",
         padding: "10px 14px",
       }}
     >
       <div
         style={{
-          fontSize: 16,
+          fontSize: 15,
           fontWeight: 800,
-          letterSpacing: 4,
+          letterSpacing: 4.5,
           textTransform: "uppercase",
           marginBottom: 2,
           fontFamily: "Georgia, serif",
         }}
       >
-        THE ORIGINAL
+        CERTIFIED
       </div>
       <div
         style={{
-          fontSize: 54,
+          fontSize: 56,
           fontWeight: 900,
-          lineHeight: 0.95,
+          lineHeight: 0.96,
           letterSpacing: 1.5,
           fontFamily: "Impact, 'Arial Black', sans-serif",
           textTransform: "uppercase",
         }}
       >
-        CHAAYOS
+        SURVIVOR
       </div>
       <div
         style={{
           marginTop: 6,
-          borderTop: "2px solid #163C32",
+          borderTop: "2px solid #1C283B",
           paddingTop: 5,
           fontSize: 14,
           fontWeight: 800,
@@ -216,137 +292,125 @@ export const ChaayosSignPlaque: React.FC<{ style?: React.CSSProperties }> = ({
           fontFamily: "Georgia, serif",
         }}
       >
-        EXPERIMENTS WITH CHAI
+        OF TOKEN #08
       </div>
     </div>
   </div>
 );
 
 /**
- * Isolated Strawberry Shake cup illustration (callback to p17) for Scene 11.
+ * Framed personal handwritten note card (bittersweet nostalgia, echoing The Bear).
  */
-export const StrawberryShakeCutout: React.FC<{ style?: React.CSSProperties }> = ({
-  style,
-}) => (
-  <svg
-    viewBox="0 0 240 310"
-    style={{
-      filter: "drop-shadow(0px 14px 20px rgba(0,0,0,0.16))",
-      ...style,
-    }}
-  >
-    {/* Clear plastic rim */}
-    <ellipse
-      cx="120"
-      cy="54"
-      rx="78"
-      ry="15"
-      fill="#F5F3F1"
-      stroke="#CFC8C4"
-      strokeWidth="3"
-    />
-    {/* Cup body */}
-    <path
-      d="M46 58 L70 264 C72 282 168 282 170 264 L194 58 Z"
-      fill="#B86B70"
-    />
-    {/* Swirl / depth */}
-    <path
-      d="M52 72 L73 256 C86 266 105 268 115 268 L106 72 Z"
-      fill="#A5575D"
-      opacity="0.65"
-    />
-    {/* Top surface of shake */}
-    <ellipse cx="120" cy="68" rx="71" ry="12" fill="#C97F84" />
-    <circle cx="96" cy="66" r="5" fill="#9E4850" />
-    {/* White sun & doodle graphics matching real Chaayos cup in p17 */}
-    <g stroke="rgba(255,255,255,0.75)" strokeWidth="2.2" fill="none">
-      <circle cx="88" cy="146" r="14" />
-      <line x1="88" y1="120" x2="88" y2="128" />
-      <line x1="88" y1="164" x2="88" y2="172" />
-      <line x1="62" y1="146" x2="70" y2="146" />
-      <line x1="106" y1="146" x2="114" y2="146" />
-      <line x1="70" y1="128" x2="76" y2="134" />
-      <line x1="100" y1="158" x2="106" y2="164" />
-      <line x1="106" y1="128" x2="100" y2="134" />
-      <line x1="76" y1="158" x2="70" y2="164" />
-      <path d="M68 228 Q84 220 100 228 T132 228 T164 228" />
-      <path d="M69 237 Q85 229 101 237 T133 237 T163 237" />
-    </g>
-    <text
-      x="148"
-      y="165"
-      textAnchor="middle"
-      fill="rgba(255,255,255,0.9)"
-      fontFamily="Georgia, serif"
-      fontWeight="700"
-      fontStyle="italic"
-      fontSize="26"
+export const NostalgicNoteCard: React.FC<{
+  fontFamily: string;
+  style?: React.CSSProperties;
+}> = ({ fontFamily, style }) => {
+  return (
+    <div
+      style={{
+        width: 540,
+        height: 350,
+        backgroundColor: "#141414",
+        padding: 14,
+        borderRadius: 4,
+        boxShadow: "0 20px 46px rgba(0,0,0,0.36)",
+        transform: "rotate(-1.5deg)",
+        display: "flex",
+        ...style,
+      }}
     >
-      Chaayos
-    </text>
-    {/* Rim lip highlight */}
-    <path
-      d="M42 54 C42 66 198 66 198 54"
-      fill="none"
-      stroke="#E6E2DE"
-      strokeWidth="5"
-      strokeLinecap="round"
-    />
-  </svg>
-);
+      <div
+        style={{
+          flex: 1,
+          backgroundColor: "#FBF9F3",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "20px 26px",
+          fontFamily,
+          color: "#1B1B1B",
+          textAlign: "center",
+        }}
+      >
+        <div
+          style={{
+            fontSize: 48,
+            lineHeight: 1.05,
+            fontWeight: 700,
+            color: "#1B1B1B",
+          }}
+        >
+          Left the job.
+        </div>
+        <div
+          style={{
+            fontSize: 46,
+            lineHeight: 1.12,
+            fontWeight: 700,
+            marginTop: 10,
+            color: "#2E2E2E",
+          }}
+        >
+          Kept the trauma &amp;
+        </div>
+        <div
+          style={{
+            fontSize: 52,
+            lineHeight: 1.05,
+            fontWeight: 700,
+            marginTop: 4,
+            color: "#B71C1C",
+          }}
+        >
+          two friends.
+        </div>
+      </div>
+    </div>
+  );
+};
 
 /**
- * Vintage ink-engraved Chaayos Kettle & Steaming Kulhad illustration for Finale.
+ * Vintage ink-engraved Kettle & Kulhad illustration (nostalgic charcoal-navy ink).
  */
 export const ChaiEngraving: React.FC<{ style?: React.CSSProperties }> = ({
   style,
 }) => (
   <svg viewBox="0 0 600 420" style={style}>
     <g
-      stroke="#1D2B42"
+      stroke="#1B253B"
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {/* Decorative steam swirls */}
       <path
         d="M275 110 C258 84 295 62 276 34"
-        strokeWidth="3.2"
-        strokeDasharray="6 4"
+        strokeWidth="4"
+        strokeDasharray="7 4"
       />
-      <path d="M312 104 C298 76 332 54 316 24" strokeWidth="3.5" />
+      <path d="M312 104 C298 76 332 54 316 24" strokeWidth="4.2" />
       <path
         d="M348 112 C336 86 364 68 352 44"
-        strokeWidth="2.6"
+        strokeWidth="3.2"
         strokeDasharray="5 4"
       />
-
-      {/* Kettle body */}
       <path
         d="M170 210 C155 210 142 290 165 322 L335 322 C358 290 345 210 330 210 Z"
         fill="#FFFFFF"
-        strokeWidth="5"
+        strokeWidth="6"
       />
-      {/* Kettle lid & knob */}
       <path
         d="M180 210 C192 178 308 178 320 210 Z"
         fill="#FFFFFF"
-        strokeWidth="4.5"
+        strokeWidth="5.2"
       />
-      <circle cx="250" cy="172" r="12" fill="#1D2B42" strokeWidth="3" />
-      {/* Kettle spout */}
+      <circle cx="250" cy="172" r="12" fill="#1B253B" strokeWidth="3" />
       <path
         d="M336 250 C372 246 392 214 405 190 L422 198 C406 238 378 278 340 292 Z"
         fill="#FFFFFF"
-        strokeWidth="4.5"
+        strokeWidth="5.2"
       />
-      {/* Kettle handle */}
-      <path
-        d="M188 188 C142 128 358 128 312 188"
-        strokeWidth="7"
-      />
-      {/* Cross-hatching shading inside kettle */}
+      <path d="M188 188 C142 128 358 128 312 188" strokeWidth="8" />
       {[226, 236, 246, 256, 266, 276, 286, 296, 306].map((y, idx) => (
         <line
           key={y}
@@ -354,92 +418,57 @@ export const ChaiEngraving: React.FC<{ style?: React.CSSProperties }> = ({
           y1={y}
           x2={235}
           y2={y}
-          strokeWidth="1.8"
-          opacity={0.75}
+          strokeWidth="2.2"
+          opacity={0.78}
         />
       ))}
-      <line x1="185" y1="220" x2="185" y2="314" strokeWidth="1.6" opacity="0.5" />
-      <line x1="200" y1="220" x2="200" y2="314" strokeWidth="1.6" opacity="0.5" />
-      <line x1="215" y1="220" x2="215" y2="314" strokeWidth="1.6" opacity="0.4" />
+      <line x1="185" y1="220" x2="185" y2="314" strokeWidth="1.8" opacity="0.55" />
+      <line x1="200" y1="220" x2="200" y2="314" strokeWidth="1.8" opacity="0.55" />
+      <line x1="215" y1="220" x2="215" y2="314" strokeWidth="1.8" opacity="0.45" />
 
-      {/* Kulhad clay cup beside kettle */}
       <path
         d="M398 258 L412 326 C414 334 476 334 478 326 L492 258 Z"
         fill="#FFFFFF"
-        strokeWidth="4.5"
+        strokeWidth="5.5"
       />
-      <ellipse cx="445" cy="258" rx="47" ry="9" fill="#FFFFFF" strokeWidth="4" />
-      {/* Kulhad ribbing & etching */}
-      <path d="M405 280 Q445 288 485 280" strokeWidth="2.5" />
-      <path d="M408 298 Q445 306 482 298" strokeWidth="2.2" />
+      <ellipse
+        cx="445"
+        cy="258"
+        rx="47"
+        ry="9"
+        fill="#FFFFFF"
+        strokeWidth="4.8"
+      />
+      <path d="M405 280 Q445 288 485 280" strokeWidth="2.8" />
+      <path d="M408 298 Q445 306 482 298" strokeWidth="2.5" />
       {[416, 424, 432, 440].map((x) => (
-        <line key={x} x1={x} y1="268" x2={x + 4} y2="322" strokeWidth="1.6" opacity="0.65" />
+        <line
+          key={x}
+          x1={x}
+          y1="268"
+          x2={x + 4}
+          y2="322"
+          strokeWidth="1.8"
+          opacity="0.7"
+        />
       ))}
 
-      {/* Tea leaves & ground shadow */}
-      <path d="M120 332 Q310 342 510 332" strokeWidth="3.5" />
-      <path d="M140 342 Q310 350 490 342" strokeWidth="1.8" strokeDasharray="8 6" />
+      <path d="M120 332 Q310 342 510 332" strokeWidth="4" />
+      <path
+        d="M140 342 Q310 350 490 342"
+        strokeWidth="2.2"
+        strokeDasharray="8 6"
+      />
       <path
         d="M118 320 C95 300 95 276 122 272 C134 290 132 308 118 320 Z"
-        fill="#1D2B42"
+        fill="#1B253B"
         strokeWidth="2"
       />
       <path
         d="M505 322 C528 302 528 278 501 274 C489 292 491 310 505 322 Z"
-        fill="#1D2B42"
+        fill="#1B253B"
         strokeWidth="2"
       />
     </g>
   </svg>
-);
-
-/**
- * Framed handwritten note card (inspired by "I love you dude. Let it rip" card).
- */
-export const HandwrittenNoteCard: React.FC<{
-  fontFamily: string;
-  style?: React.CSSProperties;
-}> = ({ fontFamily, style }) => (
-  <div
-    style={{
-      width: 520,
-      height: 330,
-      backgroundColor: "#141414",
-      padding: 14,
-      borderRadius: 4,
-      boxShadow: "0 18px 40px rgba(0,0,0,0.32)",
-      transform: "rotate(-1.5deg)",
-      display: "flex",
-      ...style,
-    }}
-  >
-    <div
-      style={{
-        flex: 1,
-        backgroundColor: "#FBF9F3",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 24,
-        fontFamily,
-        color: "#1B1B1B",
-        textAlign: "center",
-      }}
-    >
-      <div style={{ fontSize: 52, lineHeight: 1.05, fontWeight: 700 }}>
-        Big day ahead.
-      </div>
-      <div
-        style={{
-          fontSize: 64,
-          lineHeight: 1.05,
-          fontWeight: 700,
-          marginTop: 4,
-        }}
-      >
-        Let it rip.
-      </div>
-    </div>
-  </div>
 );
