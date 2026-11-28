@@ -1,76 +1,69 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONT_FAMILY } from '../theme';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { COLORS, EASE_EXPO_OUT, EASE_SWISS, FONT_FAMILY, prog } from '../theme';
 
 interface SwatchDef {
   name: string;
-  caption: string;
   bg: string;
   fg: string;
   meta: string[];
-  height: number;
   width: number;
+  height: number;
   isCircle?: boolean;
-  delay: number;
+  delaySec: number;
 }
 
 const SWATCHES: SwatchDef[] = [
   {
     name: 'White',
-    caption: 'Like your ceiling',
     bg: COLORS.white,
     fg: COLORS.black,
     meta: ['Like your ceiling', 'HEX #FFFFFF'],
     width: 300,
     height: 700,
-    delay: 0,
+    delaySec: 0,
   },
   {
     name: 'Black',
-    caption: 'Like your terminal',
     bg: COLORS.black,
     fg: COLORS.white,
     meta: ['Like your terminal', 'HEX #000000'],
     width: 300,
     height: 700,
-    delay: 8,
+    delaySec: 0.24,
   },
   {
     name: 'Poppy',
-    caption: 'Mild panic',
     bg: COLORS.poppy,
     fg: COLORS.white,
     meta: ['Mild panic', 'HEX #E03C39'],
     width: 300,
     height: 690,
-    delay: 16,
+    delaySec: 0.48,
   },
   {
     name: 'Sand',
-    caption: 'Your social battery',
     bg: COLORS.sand,
     fg: COLORS.black,
     meta: ['Your social battery', 'HEX #CCC4B5'],
     width: 300,
     height: 660,
-    delay: 24,
+    delaySec: 0.72,
   },
   {
     name: 'Sky Blue',
-    caption: 'Unread texts',
     bg: COLORS.skyBlue,
     fg: COLORS.black,
-    meta: ['Unread texts', 'HEX #38BDF8'],
+    meta: ['Unread texts', 'HEX #2DA8FF'],
     width: 300,
     height: 300,
     isCircle: true,
-    delay: 32,
+    delaySec: 0.96,
   },
 ];
 
 export const Scene04Palette: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
   return (
     <AbsoluteFill
@@ -90,39 +83,43 @@ export const Scene04Palette: React.FC = () => {
         }}
       >
         {SWATCHES.map((s) => {
-          const p = spring({
-            frame: Math.max(0, frame - s.delay),
-            fps,
-            config: { damping: 16, stiffness: 170 },
-          });
-          const translateY = interpolate(p, [0, 1], [140, 0]);
-          const scale = s.isCircle ? interpolate(p, [0, 1], [0.4, 1]) : 1;
+          const pop = prog(frame, s.delaySec, s.delaySec + 0.35, EASE_SWISS);
+          const stretch = prog(frame, s.delaySec + 0.15, s.delaySec + 0.85, EASE_EXPO_OUT);
+          const textFade = prog(frame, s.delaySec + 0.45, s.delaySec + 0.85, EASE_SWISS);
+
+          const currentHeight = s.isCircle
+            ? s.width
+            : interpolate(stretch, [0, 1], [s.width, s.height]);
+          const scale = interpolate(pop, [0, 1], [0.2, 1]);
 
           return (
             <div
               key={s.name}
               style={{
                 width: s.width,
-                height: s.height,
+                height: currentHeight,
                 borderRadius: s.width / 2,
                 backgroundColor: s.bg,
                 color: s.fg,
-                transform: `translateY(${translateY}px) scale(${scale})`,
-                opacity: interpolate(p, [0, 0.25, 1], [0, 1, 1]),
+                transform: `scale(${scale})`,
+                transformOrigin: 'center bottom',
+                opacity: interpolate(pop, [0, 0.25, 1], [0, 1, 1]),
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: s.isCircle ? 'center' : 'space-between',
                 padding: s.isCircle ? '34px 28px' : '250px 36px 84px',
                 boxSizing: 'border-box',
                 textAlign: s.isCircle ? 'center' : 'left',
+                overflow: 'hidden',
               }}
             >
               <div
                 style={{
-                  fontSize: s.isCircle ? 42 : 44,
+                  fontSize: 42,
                   fontWeight: 600,
                   letterSpacing: '-0.025em',
                   lineHeight: 1.05,
+                  opacity: textFade,
                 }}
               >
                 {s.name}
@@ -133,7 +130,7 @@ export const Scene04Palette: React.FC = () => {
                   fontSize: s.isCircle ? 20 : 18,
                   fontWeight: 500,
                   lineHeight: 1.4,
-                  opacity: 0.86,
+                  opacity: textFade * 0.86,
                 }}
               >
                 {s.meta.map((line) => (

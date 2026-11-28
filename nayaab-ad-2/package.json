@@ -8,6 +8,7 @@
     "render": "remotion render src/index.ts NayaabBrandLaunch out/nayaab-brand-launch.mp4 --concurrency=3 --timeout=60000"
   },
   "dependencies": {
+    "@fontsource/dancing-script": "^5.3.0",
     "@fontsource/inter": "^5.1.1",
     "@fontsource/noto-sans-kannada": "^5.1.1",
     "@remotion/cli": "^4.0.280",

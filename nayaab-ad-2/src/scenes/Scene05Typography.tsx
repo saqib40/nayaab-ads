@@ -1,26 +1,19 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONT_FAMILY } from '../theme';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { COLORS, EASE_IN_OUT, EASE_SWISS, FONT_FAMILY, prog } from '../theme';
+
+const TITLE = 'Inter';
 
 export const Scene05Typography: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  const leftEnter = spring({
-    frame,
-    fps,
-    config: { damping: 18, stiffness: 160 },
-  });
+  const charCount = Math.min(TITLE.length, Math.floor(prog(frame, 0.05, 0.55, EASE_SWISS) * TITLE.length) + 1);
+  const subEnter = prog(frame, 0.55, 1.05, EASE_SWISS);
+  const ruleGrow = prog(frame, 0.25, 0.95, EASE_IN_OUT);
+  const specimenRise = prog(frame, 0.2, 0.8, EASE_SWISS);
 
-  const subEnter = spring({
-    frame: Math.max(0, frame - 12),
-    fps,
-    config: { damping: 18, stiffness: 150 },
-  });
-
-  // 3 stacked sand circles drifting vertically
-  const circleDrift = interpolate(frame, [0, 68], [30, -45]);
-  const weightSwap = frame > 38 ? 'Bold' : frame > 19 ? 'Med' : 'Reg';
+  const circleDrift = interpolate(frame, [0, 136], [55, -75]);
+  const weightSwap = frame > 88 ? 'Bold' : frame > 44 ? 'Med' : 'Reg';
 
   return (
     <AbsoluteFill
@@ -30,15 +23,12 @@ export const Scene05Typography: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      {/* Left typography specimen */}
       <div
         style={{
           position: 'absolute',
           left: 72,
           bottom: 84,
-          width: 820,
-          opacity: leftEnter,
-          transform: `translateY(${interpolate(leftEnter, [0, 1], [32, 0])}px)`,
+          width: 840,
         }}
       >
         <div
@@ -48,10 +38,10 @@ export const Scene05Typography: React.FC = () => {
             letterSpacing: '-0.04em',
             color: COLORS.black,
             lineHeight: 1,
-            marginBottom: 18,
+            marginBottom: 16,
           }}
         >
-          Inter
+          {TITLE.slice(0, charCount)}
         </div>
         <div
           style={{
@@ -68,12 +58,20 @@ export const Scene05Typography: React.FC = () => {
         <div
           style={{
             height: 1.5,
-            width: `${interpolate(leftEnter, [0, 1], [0, 680])}px`,
+            width: `${interpolate(ruleGrow, [0, 1], [0, 720])}px`,
             backgroundColor: COLORS.black,
             marginBottom: 28,
           }}
         />
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 36 }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-end',
+            gap: 36,
+            opacity: specimenRise,
+            transform: `translateY(${interpolate(specimenRise, [0, 1], [28, 0])}px)`,
+          }}
+        >
           <span
             style={{
               fontSize: 228,
@@ -101,7 +99,6 @@ export const Scene05Typography: React.FC = () => {
         </div>
       </div>
 
-      {/* Right stacked circles + giant specimen glyph */}
       <div
         style={{
           position: 'absolute',

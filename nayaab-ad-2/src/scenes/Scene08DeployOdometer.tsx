@@ -1,16 +1,16 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
-import { COLORS, FONT_FAMILY, easeInOutCubic } from '../theme';
+import { COLORS, EASE_IN_OUT, EASE_SWISS, FONT_FAMILY, prog } from '../theme';
 
 const HOODS = ['HSR', 'Koramangala', 'Indiranagar', 'Church St'];
 
 export const Scene08DeployOdometer: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // Rapid vertical odometer scrolling smoothly through all 4 neighborhoods over 34 frames
-  const progress = easeInOutCubic(frame / 30);
-  const activeFloat = interpolate(progress, [0, 1], [0, 3]);
-  const activeIndex = Math.round(activeFloat);
+  const panelSlide = prog(frame, 0, 0.35, EASE_SWISS);
+  const progress = prog(frame, 0.05, 1.0, EASE_IN_OUT);
+  const activeFloat = interpolate(progress, [0, 1], [-0.4, 3]);
+  const activeIdx = Math.max(0, Math.min(3, Math.round(activeFloat)));
   const rowHeight = 250;
 
   return (
@@ -21,7 +21,6 @@ export const Scene08DeployOdometer: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      {/* Left 38% Poppy block */}
       <div
         style={{
           position: 'absolute',
@@ -32,6 +31,7 @@ export const Scene08DeployOdometer: React.FC = () => {
           backgroundColor: COLORS.poppy,
           padding: '54px 56px',
           boxSizing: 'border-box',
+          transform: `translateX(${interpolate(panelSlide, [0, 1], [-48, 0])}px)`,
         }}
       >
         <div
@@ -47,7 +47,6 @@ export const Scene08DeployOdometer: React.FC = () => {
         </div>
       </div>
 
-      {/* Right 62% Sand odometer drum */}
       <div
         style={{
           position: 'absolute',
@@ -65,8 +64,12 @@ export const Scene08DeployOdometer: React.FC = () => {
           {HOODS.map((name, i) => {
             const delta = i - activeFloat;
             const y = delta * rowHeight;
-            const isActive = i === activeIndex;
-            const fontSize = name.length > 9 ? 132 : 180;
+            const dist = Math.abs(delta);
+            const isActive = i === activeIdx;
+            const scale = interpolate(dist, [0, 1, 2], [1, 0.94, 0.9], {
+              extrapolateRight: 'clamp',
+            });
+            const fontSize = name.length > 9 ? 132 : 178;
 
             return (
               <div
@@ -78,7 +81,8 @@ export const Scene08DeployOdometer: React.FC = () => {
                   height: rowHeight,
                   display: 'flex',
                   alignItems: 'center',
-                  transform: `translateY(${y}px)`,
+                  transformOrigin: 'left center',
+                  transform: `translateY(${y}px) scale(${scale})`,
                   fontSize,
                   fontWeight: 500,
                   letterSpacing: '-0.04em',

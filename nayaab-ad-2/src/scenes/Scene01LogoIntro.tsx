@@ -1,38 +1,21 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONT_FAMILY } from '../theme';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { COLORS, EASE_IN_OUT, EASE_SWISS, FONT_FAMILY, prog } from '../theme';
 import { NayaabMark } from '../components/NayaabMark';
 
 export const Scene01LogoIntro: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  // Phase 1 (0..22): Bold N mark drops in cleanly
-  const markScale = spring({
-    frame,
-    fps,
-    config: { damping: 16, stiffness: 160 },
-  });
+  // Compact minimal mark enters centered, then slides left as "Nayaab" wipes in
+  const enter = prog(frame, 0.15, 0.75, EASE_SWISS);
+  const lockup = prog(frame, 0.9, 1.85, EASE_IN_OUT);
 
-  // Phase 2 (22..52): Mark shifts left while dots pop and "Nayaab" reveals
-  const lockupProgress = spring({
-    frame: Math.max(0, frame - 22),
-    fps,
-    config: { damping: 18, stiffness: 140 },
-  });
-
-  const dotsProgress = spring({
-    frame: Math.max(0, frame - 26),
-    fps,
-    config: { damping: 14, stiffness: 200 },
-  });
-
-  const markTranslateX = interpolate(lockupProgress, [0, 1], [150, 0]);
-  const textClip = interpolate(lockupProgress, [0.1, 1], [100, 0], {
+  const markShiftX = interpolate(lockup, [0, 1], [108, 0]);
+  const wordClip = interpolate(lockup, [0.15, 1], [100, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const textTranslateX = interpolate(lockupProgress, [0, 1], [-24, 0]);
+  const wordSlide = interpolate(lockup, [0, 1], [-18, 0]);
 
   return (
     <AbsoluteFill
@@ -46,24 +29,25 @@ export const Scene01LogoIntro: React.FC = () => {
       <div
         style={{
           display: 'flex',
-          alignItems: 'center',
-          gap: 24,
-          transform: `scale(${0.85 + 0.15 * markScale})`,
+          alignItems: 'baseline',
+          gap: 18,
+          opacity: interpolate(enter, [0, 0.25, 1], [0, 1, 1]),
+          transform: `scale(${interpolate(enter, [0, 1], [0.85, 1])})`,
         }}
       >
-        <div style={{ transform: `translateX(${markTranslateX}px)` }}>
-          <NayaabMark size={112} color={COLORS.black} dotsProgress={dotsProgress} />
+        <div style={{ transform: `translateX(${markShiftX}px)` }}>
+          <NayaabMark fontSize={54} color={COLORS.black} />
         </div>
         <div
           style={{
             overflow: 'hidden',
-            clipPath: `inset(0 ${textClip}% 0 0)`,
-            transform: `translateX(${textTranslateX}px)`,
+            clipPath: `inset(0 ${wordClip}% 0 0)`,
+            transform: `translateX(${wordSlide}px)`,
           }}
         >
           <span
             style={{
-              fontSize: 92,
+              fontSize: 56,
               fontWeight: 600,
               letterSpacing: '-0.035em',
               color: COLORS.black,

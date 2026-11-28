@@ -1,17 +1,14 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONT_FAMILY } from '../theme';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { COLORS, EASE_SWISS, FONT_FAMILY, prog } from '../theme';
 
 export const Scene14KannadaCoffee: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  const isSecondHalf = frame >= 34;
-  const enter = spring({
-    frame: isSecondHalf ? frame - 34 : frame,
-    fps,
-    config: { damping: 18, stiffness: 200 },
-  });
+  const isSecondHalf = frame >= 67;
+  const enter = isSecondHalf
+    ? prog(frame, 67 / 60, 67 / 60 + 0.4, EASE_SWISS)
+    : prog(frame, 0, 0.4, EASE_SWISS);
 
   return (
     <AbsoluteFill
@@ -25,12 +22,12 @@ export const Scene14KannadaCoffee: React.FC = () => {
       {!isSecondHalf ? (
         <div
           style={{
-            fontSize: 58,
+            fontSize: 54,
             fontWeight: 500,
             letterSpacing: '-0.02em',
             color: COLORS.black,
-            opacity: enter,
-            transform: `scale(${interpolate(enter, [0, 1], [0.95, 1])})`,
+            opacity: interpolate(enter, [0, 0.3, 1], [0, 1, 1]),
+            transform: `scale(${interpolate(enter, [0, 1], [0.96, 1])})`,
           }}
         >
           Fuelled with <span style={{ fontWeight: 600 }}>ಕನ್ನಡ</span> knowledge
@@ -38,12 +35,12 @@ export const Scene14KannadaCoffee: React.FC = () => {
       ) : (
         <div
           style={{
-            fontSize: 58,
+            fontSize: 54,
             fontWeight: 500,
             letterSpacing: '-0.02em',
             color: COLORS.black,
-            opacity: enter,
-            transform: `translateY(${interpolate(enter, [0, 1], [14, 0])}px)`,
+            opacity: interpolate(enter, [0, 0.3, 1], [0, 1, 1]),
+            transform: `translateY(${interpolate(enter, [0, 1], [10, 0])}px)`,
           }}
         >
           and ₹400 filter coffee.

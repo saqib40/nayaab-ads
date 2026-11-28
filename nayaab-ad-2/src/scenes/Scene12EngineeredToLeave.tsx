@@ -1,14 +1,13 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONT_FAMILY, easeInOutCubic } from '../theme';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { COLORS, EASE_IN_OUT, EASE_SWISS, FONT_FAMILY, prog } from '../theme';
 
 export const Scene12EngineeredToLeave: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  // Phase A (0..68): Off-White -> "engineered purely to"
-  if (frame < 68) {
-    const enter = spring({ frame, fps, config: { damping: 18, stiffness: 170 } });
+  if (frame < 136) {
+    const words = ['engineered', 'purely', 'to'];
+
     return (
       <AbsoluteFill
         style={{
@@ -18,44 +17,44 @@ export const Scene12EngineeredToLeave: React.FC = () => {
           fontFamily: FONT_FAMILY,
         }}
       >
-        <div
-          style={{
-            fontSize: 48,
-            fontWeight: 500,
-            letterSpacing: '-0.02em',
-            color: COLORS.black,
-            opacity: enter,
-            transform: `translateY(${interpolate(enter, [0, 1], [16, 0])}px)`,
-          }}
-        >
-          engineered purely to
+        <div style={{ display: 'flex', gap: 14, fontSize: 48, fontWeight: 500, letterSpacing: '-0.02em', color: COLORS.black }}>
+          {words.map((w, idx) => {
+            const p = prog(frame, idx * 0.22, idx * 0.22 + 0.42, EASE_SWISS);
+            return (
+              <span
+                key={w}
+                style={{
+                  opacity: interpolate(p, [0, 0.3, 1], [0, 1, 1]),
+                  transform: `translateY(${interpolate(p, [0, 1], [12, 0])}px)`,
+                }}
+              >
+                {w}
+              </span>
+            );
+          })}
         </div>
       </AbsoluteFill>
     );
   }
 
-  // Phase B & C (68..205): Black -> huge stacked "trick you / into leaving / your PG."
-  // then Sand circle + wireframe rings expand to fill screen with Sand
-  const local = frame - 68;
-  const textEnter = spring({ frame: local, fps, config: { damping: 18, stiffness: 160 } });
-  const textOpacity =
-    local < 58 ? textEnter : interpolate(local, [58, 78], [1, 0], { extrapolateRight: 'clamp' });
+  const local = frame - 136;
+  const l1 = prog(local, 0.05, 0.45, EASE_SWISS);
+  const l2 = prog(local, 0.35, 0.78, EASE_SWISS);
+  const l3 = prog(local, 0.65, 1.1, EASE_SWISS);
+  const textOut = prog(local, 1.75, 2.35, EASE_IN_OUT);
 
-  const circleRise = spring({
-    frame: Math.max(0, local - 52),
-    fps,
-    config: { damping: 16, stiffness: 120 },
-  });
+  const circleRise = prog(local, 1.65, 2.75, EASE_SWISS);
+  const expandT = prog(local, 3.25, 4.55, EASE_IN_OUT);
+  const baseR = interpolate(circleRise, [0, 1], [0, 124]);
+  const circleRadius = baseR + expandT * 1260;
+  const circleY = interpolate(circleRise, [0, 1], [420, 0]) * (1 - expandT);
 
-  const expandT = easeInOutCubic((local - 102) / 34);
-  const baseR = interpolate(circleRise, [0, 1], [0, 120]);
-  const circleRadius = baseR + expandT * 1250;
-  const circleY = interpolate(circleRise, [0, 1], [380, 0]) * (1 - expandT);
-
-  const ringProgress = interpolate(local, [62, 120], [0, 1], {
+  const ringSpin = interpolate(local, [95, 274], [0, Math.PI * 1.1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+
+  const insideText = prog(local, 3.65, 4.3, EASE_SWISS);
 
   return (
     <AbsoluteFill
@@ -65,7 +64,6 @@ export const Scene12EngineeredToLeave: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      {/* Stacked display headline */}
       <div
         style={{
           position: 'absolute',
@@ -76,26 +74,20 @@ export const Scene12EngineeredToLeave: React.FC = () => {
           letterSpacing: '-0.04em',
           lineHeight: 0.96,
           color: COLORS.white,
-          opacity: textOpacity,
-          transform: `translateY(${interpolate(textEnter, [0, 1], [40, 0])}px)`,
+          opacity: 1 - textOut,
+          transform: `translateY(${-textOut * 24}px)`,
         }}
       >
-        <div>trick you</div>
-        <div>into leaving</div>
-        <div>your PG.</div>
+        <div style={{ opacity: l1, transform: `translateY(${interpolate(l1, [0, 1], [24, 0])}px)` }}>trick you</div>
+        <div style={{ opacity: l2, transform: `translateY(${interpolate(l2, [0, 1], [24, 0])}px)` }}>into leaving</div>
+        <div style={{ opacity: l3, transform: `translateY(${interpolate(l3, [0, 1], [24, 0])}px)` }}>your PG.</div>
       </div>
 
-      {/* Spirograph wireframe rings + expanding Sand circle */}
-      {local >= 50 && (
-        <svg
-          width={1920}
-          height={1080}
-          viewBox="0 0 1920 1080"
-          style={{ position: 'absolute', inset: 0 }}
-        >
+      {local >= 95 && (
+        <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: 'absolute', inset: 0 }}>
           {Array.from({ length: 8 }).map((_, i) => {
-            const angle = (i / 8) * Math.PI * 2 + ringProgress * Math.PI * 0.7;
-            const orbitR = 95 * (1 - expandT);
+            const angle = (i / 8) * Math.PI * 2 + ringSpin;
+            const orbitR = 96 * (1 - expandT);
             const cx = 960 + Math.cos(angle) * orbitR;
             const cy = 540 + Math.sin(angle) * orbitR;
             return (
@@ -105,14 +97,39 @@ export const Scene12EngineeredToLeave: React.FC = () => {
                 cy={cy}
                 r={135}
                 fill="none"
-                stroke="rgba(204,196,181,0.32)"
+                stroke="rgba(204,196,181,0.34)"
                 strokeWidth={1.5}
-                opacity={1 - expandT}
+                opacity={(1 - expandT) * circleRise}
               />
             );
           })}
           <circle cx={960} cy={540 + circleY} r={circleRadius} fill={COLORS.sand} />
         </svg>
+      )}
+
+      {insideText > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            opacity: insideText,
+            transform: `translateY(${interpolate(insideText, [0, 1], [12, 0])}px)`,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 48,
+              fontWeight: 500,
+              letterSpacing: '-0.02em',
+              color: COLORS.black,
+            }}
+          >
+            Verified
+          </span>
+        </div>
       )}
     </AbsoluteFill>
   );

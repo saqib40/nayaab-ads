@@ -1,18 +1,18 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONT_FAMILY } from '../theme';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { COLORS, EASE_EXPO_OUT, EASE_IN_OUT, EASE_SWISS, FONT_FAMILY, prog } from '../theme';
 
 export const Scene07Perception: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  // Phase A: 0..68 -> "This is perception"
-  // Phase B: 68..136 -> 4x4 grid with Poppy diagonal
-  // Phase C: 136..171 -> Black screen right-aligned "outside a Swiggy order history."
+  if (frame < 120) {
+    const w1 = prog(frame, 0.05, 0.35, EASE_SWISS);
+    const w2 = prog(frame, 0.3, 0.6, EASE_SWISS);
+    const w3 = prog(frame, 0.55, 0.9, EASE_SWISS);
+    const shrink = prog(frame, 1.55, 1.98, EASE_IN_OUT);
+    const wordPs = [w1, w2, w3];
+    const words = ['This', 'is', 'perception'];
 
-  if (frame < 68) {
-    const enter = spring({ frame, fps, config: { damping: 18, stiffness: 170 } });
-    const spread = interpolate(frame, [0, 68], [0, 14]);
     return (
       <AbsoluteFill
         style={{
@@ -25,32 +25,37 @@ export const Scene07Perception: React.FC = () => {
         <div
           style={{
             display: 'flex',
-            gap: 14 + spread * 0.4,
+            gap: interpolate(shrink, [0, 1], [16, 2]),
             fontSize: 48,
             fontWeight: 500,
             letterSpacing: '-0.02em',
             color: COLORS.black,
-            opacity: enter,
-            transform: `scale(${interpolate(enter, [0, 1], [0.94, 1])})`,
+            opacity: 1 - shrink,
+            transform: `scale(${interpolate(shrink, [0, 1], [1, 0.06])})`,
           }}
         >
-          <span>This</span>
-          <span>is</span>
-          <span>perception</span>
+          {words.map((w, idx) => (
+            <span
+              key={w}
+              style={{
+                opacity: interpolate(wordPs[idx], [0, 0.3, 1], [0, 1, 1]),
+                transform: `translateY(${interpolate(wordPs[idx], [0, 1], [12, 0])}px)`,
+                display: 'inline-block',
+              }}
+            >
+              {w}
+            </span>
+          ))}
         </div>
       </AbsoluteFill>
     );
   }
 
-  if (frame < 136) {
-    const local = frame - 68;
-    const gridSpring = spring({
-      frame: local,
-      fps,
-      config: { damping: 16, stiffness: 180 },
-    });
-
-    const cellSize = 112;
+  if (frame < 272) {
+    const local = frame - 120;
+    const gridScale = prog(local, 0, 0.55, EASE_EXPO_OUT);
+    const circleExpand = prog(local, 0.4, 1.0, EASE_SWISS);
+    const cellSize = 114;
     const gridSize = cellSize * 4;
 
     return (
@@ -69,17 +74,16 @@ export const Scene07Perception: React.FC = () => {
             display: 'grid',
             gridTemplateColumns: `repeat(4, ${cellSize}px)`,
             gridTemplateRows: `repeat(4, ${cellSize}px)`,
-            transform: `scale(${interpolate(gridSpring, [0, 1], [0.18, 1])})`,
-            opacity: interpolate(gridSpring, [0, 0.2, 1], [0, 1, 1]),
+            transform: `scale(${interpolate(gridScale, [0, 1], [0.08, 1])})`,
           }}
         >
           {Array.from({ length: 16 }).map((_, idx) => {
             const row = Math.floor(idx / 4);
             const col = idx % 4;
             const isDiag = row + col === 3;
-            const diagOrder = 3 - row; // 0 (bottom-left) -> 3 (top-right)
-            const redStart = 18 + diagOrder * 10;
-            const isRed = isDiag && local >= redStart;
+            const diagOrder = 3 - row;
+            const diagProgress = prog(local, 0.85 + diagOrder * 0.25, 1.05 + diagOrder * 0.25, EASE_SWISS);
+            const circleSize = interpolate(circleExpand, [0, 1], [0, cellSize - 2]);
 
             return (
               <div
@@ -94,11 +98,10 @@ export const Scene07Perception: React.FC = () => {
               >
                 <div
                   style={{
-                    width: cellSize - 2,
-                    height: cellSize - 2,
+                    width: circleSize,
+                    height: circleSize,
                     borderRadius: '50%',
-                    backgroundColor: isRed ? COLORS.poppy : COLORS.offWhite,
-                    transform: isRed ? 'scale(1.02)' : 'scale(1)',
+                    backgroundColor: isDiag && diagProgress > 0.3 ? COLORS.poppy : COLORS.offWhite,
                   }}
                 />
               </div>
@@ -109,8 +112,8 @@ export const Scene07Perception: React.FC = () => {
     );
   }
 
-  const localC = frame - 136;
-  const enterC = spring({ frame: localC, fps, config: { damping: 18, stiffness: 200 } });
+  const localC = frame - 272;
+  const wordsC = ['outside', 'a', 'Swiggy', 'order', 'history.'];
 
   return (
     <AbsoluteFill
@@ -124,15 +127,29 @@ export const Scene07Perception: React.FC = () => {
     >
       <div
         style={{
+          display: 'flex',
+          gap: 14,
           fontSize: 48,
           fontWeight: 500,
           letterSpacing: '-0.02em',
           color: COLORS.white,
-          opacity: enterC,
-          transform: `translateX(${interpolate(enterC, [0, 1], [36, 0])}px)`,
         }}
       >
-        outside a Swiggy order history.
+        {wordsC.map((word, idx) => {
+          const p = prog(localC, idx * 0.14, idx * 0.14 + 0.28, EASE_SWISS);
+          return (
+            <span
+              key={word}
+              style={{
+                opacity: interpolate(p, [0, 0.3, 1], [0, 1, 1]),
+                transform: `translateY(${interpolate(p, [0, 1], [10, 0])}px)`,
+                display: 'inline-block',
+              }}
+            >
+              {word}
+            </span>
+          );
+        })}
       </div>
     </AbsoluteFill>
   );
