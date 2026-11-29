@@ -1,11 +1,13 @@
 {
   "name": "nayaab-ad-3",
   "version": "1.0.0",
-  "description": "Parisian Love-inspired Remotion ad for Nayaab (nayaab.app)",
+  "description": "Parisian Love & Google Calendar Remotion ads for Nayaab (nayaab.app)",
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render NayaabAd-16x9 out/nayaab-ad-16x9.mp4 --codec=h264 --crf=16",
+    "render": "remotion render NayaabCalendar-9x16 out/nayaab-calendar-9x16.mp4 --codec=h264 --crf=16",
+    "render:insta": "remotion render NayaabCalendar-9x16 out/nayaab-calendar-9x16.mp4 --codec=h264 --crf=16",
+    "render:calendar": "remotion render NayaabCalendar-16x9 out/nayaab-calendar-16x9.mp4 --codec=h264 --crf=16",
     "render:16x9": "remotion render NayaabAd-16x9 out/nayaab-ad-16x9.mp4 --codec=h264 --crf=16"
   },
   "dependencies": {

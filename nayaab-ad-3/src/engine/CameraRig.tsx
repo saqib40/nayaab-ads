@@ -44,8 +44,14 @@ export const CameraRig: React.FC<CameraRigProps> = ({
     easing: Easing.inOut(Easing.cubic),
   });
 
-  const translateX = (xPct / 100) * width;
-  const translateY = (yPct / 100) * height;
+  // Automatically adapt 16:9 macro camera keyframes cleanly to 9:16 vertical mobile framing
+  const isPortrait = height > width;
+  const effectiveScale = isPortrait ? 1.98 + (scale - 1.12) * 0.72 : scale;
+  const effectiveX = isPortrait ? xPct * 0.25 : xPct;
+  const effectiveY = isPortrait ? -1.5 + yPct * 0.42 : yPct;
+
+  const translateX = (effectiveX / 100) * width;
+  const translateY = (effectiveY / 100) * height;
 
   return (
     <div
@@ -64,7 +70,7 @@ export const CameraRig: React.FC<CameraRigProps> = ({
         style={{
           width: '100%',
           height: '100%',
-          transform: `translate(${translateX}px, ${translateY}px) scale(${scale})`,
+          transform: `translate(${translateX}px, ${translateY}px) scale(${effectiveScale})`,
           transformOrigin: 'center center',
           display: 'flex',
           alignItems: 'center',

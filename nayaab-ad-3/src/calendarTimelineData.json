@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "totalFrames": 900,
+  "dullClickFrames": [0, 66, 112, 152, 190, 226],
+  "softTapFrames": [34, 76, 102, 120, 144, 160, 182, 198, 218, 440, 496, 556, 598, 660, 694, 728, 770, 782],
+  "acceptChimeFrame": 630,
+  "silenceStartFrame": 270,
+  "silenceEndFrame": 440,
+  "musicStartFrame": 630,
+  "cafeStartFrame": 690,
+  "cafeEndFrame": 855
+}
