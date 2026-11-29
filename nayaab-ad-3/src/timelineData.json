@@ -1,0 +1,17 @@
+{
+  "fps": 30,
+  "totalFrames": 1560,
+  "typingEvents": [
+    { "startFrame": 112, "endFrame": 162, "text": "just moved to bangalore", "mode": "type" },
+    { "startFrame": 214, "endFrame": 252, "text": "networking events bangalore", "mode": "type" },
+    { "startFrame": 274, "endFrame": 292, "text": "dating apps", "mode": "type" },
+    { "startFrame": 304, "endFrame": 322, "text": "dating apps", "mode": "backspace" },
+    { "startFrame": 336, "endFrame": 358, "text": "nayaab.app", "mode": "type" },
+    { "startFrame": 918, "endFrame": 948, "text": "First time hosting", "mode": "type" },
+    { "startFrame": 970, "endFrame": 988, "text": "First time hosting", "mode": "backspace" },
+    { "startFrame": 996, "endFrame": 1036, "text": "Rooftop Chai & Board Games", "mode": "type" },
+    { "startFrame": 1244, "endFrame": 1284, "text": "Same time next week?", "mode": "type" }
+  ],
+  "clickFrames": [178, 364, 438, 504, 756, 782, 1068, 1118, 1144, 1170, 1294],
+  "chimeFrames": [550, 612, 650, 684, 1204, 1334, 1416]
+}
