@@ -1,0 +1,34 @@
+{
+  "name": "joona-launch-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Joona launch film and social cutdowns in Remotion",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "postinstall": "npm run assets",
+    "predev": "npm run assets",
+    "dev": "remotion studio src/index.ts",
+    "prebuild": "npm run assets",
+    "build": "remotion bundle src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/timeline.test.ts",
+    "prerender": "npm run assets",
+    "render": "remotion render src/index.ts",
+    "render:all": "npm run assets && remotion render src/index.ts HookReveal out/hook-reveal-preview.mp4 && remotion render src/index.ts Main60 out/joona-main60.mp4 && remotion render src/index.ts Cut30 out/joona-cut30.mp4 && remotion render src/index.ts Cut15 out/joona-cut15.mp4",
+    "render:master": "npm run assets && remotion render src/index.ts Main60 out/joona-master.mov --codec=prores --prores-profile=4444"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/media-utils": "4.0.547",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
