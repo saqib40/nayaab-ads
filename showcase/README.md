@@ -1,7 +1,8 @@
 # Video showcase
 
-Fresh full-length exports of the primary composition from each project. Click a video to play it on GitHub or
-download the MP4. Cutdowns and individual scene compositions are not duplicated here.
+Fresh full-length exports of the primary composition from each project. Open a video link, then use
+**Download raw file** to save and watch the MP4 locally; GitHub does not provide an inline player for these
+committed files. Cutdowns and individual scene compositions are not duplicated here.
 
 Some films contain rapid cuts or flashing imagery, particularly the Viceland-inspired film.
 
