@@ -26,7 +26,10 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "audio": "python3 scripts/generate_viceland_audio.py",
+    "render:16x9": "remotion render VicelandNayaab-16x9 out/nayaab-viceland-16x9.mp4 --codec=h264 --crf=16",
+    "render:9x16": "remotion render VicelandNayaab-9x16 out/nayaab-viceland-9x16.mp4 --codec=h264 --crf=16"
   },
   "sideEffects": [
     "*.css"

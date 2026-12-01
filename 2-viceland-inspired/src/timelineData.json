@@ -1,0 +1,27 @@
+{
+  "fps": 24,
+  "totalFrames": 1584,
+  "durationSeconds": 66.0,
+  "scenes": [
+    { "id": "intro_push_apart", "from": 0, "duration": 134 },
+    { "id": "char_grid_cofounder", "from": 134, "duration": 120 },
+    { "id": "schedule_turf_col", "from": 254, "duration": 72 },
+    { "id": "touch_grass", "from": 326, "duration": 29 },
+    { "id": "tonight_stack", "from": 355, "duration": 36 },
+    { "id": "narrative_rahul_hsr", "from": 391, "duration": 161 },
+    { "id": "bompton_openmic", "from": 552, "duration": 60 },
+    { "id": "gaycation_cubbon", "from": 612, "duration": 62 },
+    { "id": "encyclopedia_vibe_check", "from": 674, "duration": 177 },
+    { "id": "scatter_to_grid_real", "from": 851, "duration": 72 },
+    { "id": "diagonal_wave_vibes", "from": 923, "duration": 73 },
+    { "id": "split_subject_tej", "from": 996, "duration": 28 },
+    { "id": "balls_deep_vouched", "from": 1024, "duration": 44 },
+    { "id": "account_paused", "from": 1068, "duration": 70 },
+    { "id": "inverted_nayaab", "from": 1138, "duration": 38 },
+    { "id": "vouch_accumulation", "from": 1176, "duration": 72 },
+    { "id": "diagonal_carve_no_weird", "from": 1248, "duration": 72 },
+    { "id": "now_next_later", "from": 1320, "duration": 84 },
+    { "id": "utility_cta", "from": 1404, "duration": 48 },
+    { "id": "outro_split_slam", "from": 1452, "duration": 132 }
+  ]
+}
