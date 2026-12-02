@@ -1,0 +1,6 @@
+.env
+.DS_Store
+.remotion/
+node_modules/
+remotion-ad/node_modules/
+remotion-ad/.remotion/

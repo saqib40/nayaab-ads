@@ -1,0 +1,23 @@
+{
+  "name": "nayaab-bangalore-ad",
+  "version": "1.0.0",
+  "description": "Remotion recreation of the viral POV ad adapted for Nayaab in Bangalore",
+  "main": "src/index.ts",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "node render.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.547",
+    "@remotion/media": "^4.0.547",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.8.2"
+  }
+}
