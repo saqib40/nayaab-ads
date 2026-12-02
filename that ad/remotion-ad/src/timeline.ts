@@ -1,15 +1,15 @@
 export const CANVAS_WIDTH = 1920;
 export const CANVAS_HEIGHT = 1080;
 export const FPS = 24;
-export const TOTAL_FRAMES = 1287; // 53.625s matching nayaab_bangalore_ad.m4a
+export const TOTAL_FRAMES = 1479; // 61.64s matching fluent bulbul:v4-flash audio
 
 export interface VideoShot {
   from: number;
   to: number;
   clip?: string; // undefined => pure #000000 blackout card
-  startFrom?: number; // seconds offset inside clip
+  startFrom?: number;
   playbackRate?: number;
-  scrim?: number; // subtle dark overlay 0..1 for text readability
+  scrim?: number;
   zoomStart?: number;
   zoomEnd?: number;
 }
@@ -25,8 +25,8 @@ export interface TextBlock {
   id: string;
   from: number;
   to: number;
-  x: string; // CSS left e.g. '50%' or '12%'
-  y: string; // CSS top e.g. '50%'
+  x: string;
+  y: string;
   anchor?: "center" | "topLeft" | "topRight" | "bottomLeft" | "bottomRight";
   align?: "center" | "left" | "right";
   pop?: boolean;
@@ -34,65 +34,66 @@ export interface TextBlock {
 }
 
 export const VIDEO_SHOTS: VideoShot[] = [
-  // Hook Part A (0.00s - 2.50s)
-  { from: 0, to: 60, clip: "clips/c01_church_st_night.mp4", startFrom: 0.5, scrim: 0.22, zoomStart: 1.0, zoomEnd: 1.03 },
+  // Hook Part A (0.00s - 3.04s -> frames 0 - 73)
+  { from: 0, to: 73, clip: "clips/c01_church_st_night.mp4", startFrom: 0.4, scrim: 0.22, zoomStart: 1.0, zoomEnd: 1.03 },
 
-  // Hook Part B (2.50s - 7.45s)
-  { from: 60, to: 102, clip: "clips/c02_mg_road_crowd.mp4", startFrom: 0.2, scrim: 0.25, zoomStart: 1.02, zoomEnd: 1.05 },
-  { from: 102, to: 144, clip: "clips/c03_blr_walk_pov.mp4", startFrom: 0.2, scrim: 0.25, zoomStart: 1.0, zoomEnd: 1.03 },
-  { from: 144, to: 179, clip: "clips/c04_alone_phone.mp4", startFrom: 0.2, scrim: 0.28, zoomStart: 1.0, zoomEnd: 1.04 },
+  // Hook Part B (3.04s - 8.25s -> frames 73 - 198)
+  { from: 73, to: 118, clip: "clips/c02_mg_road_crowd.mp4", startFrom: 0.2, scrim: 0.25, zoomStart: 1.02, zoomEnd: 1.05 },
+  { from: 118, to: 162, clip: "clips/c03_blr_walk_pov.mp4", startFrom: 0.2, scrim: 0.25, zoomStart: 1.0, zoomEnd: 1.03 },
+  { from: 162, to: 198, clip: "clips/c06_blr_traffic_bike.mp4", startFrom: 0.2, scrim: 0.28, zoomStart: 1.0, zoomEnd: 1.04 },
 
-  // Step 1 Intro (7.45s - 11.75s)
-  { from: 179, to: 201 }, // BLACKOUT: STEP 1:
-  { from: 201, to: 240, clip: "clips/c05_phone_scroll.mp4", startFrom: 1.0, scrim: 0.28, zoomStart: 1.0, zoomEnd: 1.04 },
-  { from: 240, to: 282, clip: "clips/c06_blr_cafe_walk.mp4", startFrom: 0.2, scrim: 0.28, zoomStart: 1.0, zoomEnd: 1.03 },
+  // Step 1 Intro (8.25s - 14.38s -> frames 198 - 345)
+  { from: 198, to: 223 }, // BLACKOUT: STEP 1:
+  { from: 223, to: 260, clip: "clips/c05_ind_app_tap.mp4", startFrom: 0.1, scrim: 0.28, zoomStart: 1.0, zoomEnd: 1.04 },
+  { from: 260, to: 306, clip: "clips/c06_blr_traffic_bike.mp4", startFrom: 1.6, scrim: 0.28, zoomStart: 1.0, zoomEnd: 1.03 },
+  { from: 306, to: 345, clip: "clips/c03_blr_walk_pov.mp4", startFrom: 2.0, scrim: 0.28, zoomStart: 1.0, zoomEnd: 1.03 },
 
-  // Step 1 Montage: Software in Between (11.75s - 19.85s)
-  { from: 282, to: 342, clip: "clips/c07_blr_auto_pov.mp4", startFrom: 0.2, scrim: 0.25, zoomStart: 1.0, zoomEnd: 1.03 },
-  { from: 342, to: 375, clip: "clips/c08_blr_auto_fast.mp4", startFrom: 0.2, scrim: 0.24, zoomStart: 1.02, zoomEnd: 1.06 },
-  { from: 375, to: 405, clip: "clips/c09_blinkit_delivery.mp4", startFrom: 0.2, scrim: 0.26, zoomStart: 1.0, zoomEnd: 1.04 },
-  { from: 405, to: 432, clip: "clips/c10_grocery_cart.mp4", startFrom: 0.2, scrim: 0.26, playbackRate: 1.25 },
-  { from: 432, to: 452, clip: "clips/c11_cleaning_mop.mp4", startFrom: 0.2, scrim: 0.26 },
-  { from: 452, to: 476, clip: "clips/c05_phone_scroll.mp4", startFrom: 8.0, scrim: 0.28, playbackRate: 1.3 },
+  // Step 1 Montage: Software in Between (14.38s - 24.75s -> frames 345 - 594)
+  { from: 345, to: 418, clip: "clips/c07_blr_auto_pov.mp4", startFrom: 0.2, scrim: 0.25, zoomStart: 1.0, zoomEnd: 1.03 },
+  { from: 418, to: 460, clip: "clips/c08_blr_auto_fast.mp4", startFrom: 0.2, scrim: 0.24, zoomStart: 1.02, zoomEnd: 1.06 },
+  { from: 460, to: 496, clip: "clips/c09_blinkit_delivery.mp4", startFrom: 0.2, scrim: 0.26, zoomStart: 1.0, zoomEnd: 1.04 },
+  { from: 496, to: 526, clip: "clips/c10_zepto_bag.mp4", startFrom: 0.2, scrim: 0.28, zoomStart: 1.0, zoomEnd: 1.04 },
+  { from: 526, to: 562, clip: "clips/c11_ind_chores_maid.mp4", startFrom: 0.2, scrim: 0.28 },
+  { from: 562, to: 594, clip: "clips/c12_ind_livingroom_app.mp4", startFrom: 0.2, scrim: 0.30 },
 
-  // Step 1: Luma, Bumble, Tinder, Hinge (19.85s - 27.15s)
-  { from: 476, to: 506, clip: "clips/c05_phone_scroll.mp4", startFrom: 12.0, scrim: 0.30, playbackRate: 1.4 },
-  { from: 506, to: 518, clip: "clips/c04_alone_phone.mp4", startFrom: 1.2, scrim: 0.34 },
-  { from: 518, to: 530, clip: "clips/c05_phone_scroll.mp4", startFrom: 16.0, scrim: 0.34, playbackRate: 1.5 },
-  { from: 530, to: 542, clip: "clips/c12_laptop_typing.mp4", startFrom: 0.5, scrim: 0.34 },
-  { from: 542, to: 560, clip: "clips/c05_phone_scroll.mp4", startFrom: 20.0, scrim: 0.34, playbackRate: 1.5 },
-  { from: 560, to: 605, clip: "clips/c14_coding_screen.mp4", startFrom: 0.2, scrim: 0.32, zoomStart: 1.0, zoomEnd: 1.04 },
-  { from: 605, to: 652, clip: "clips/c15_blr_cafe_barista.mp4", startFrom: 0.5, scrim: 0.30, zoomStart: 1.0, zoomEnd: 1.03 },
+  // Step 1: Luma, Bumble, Tinder, Hinge (24.75s - 32.71s -> frames 594 - 785)
+  { from: 594, to: 634, clip: "clips/c05_ind_app_tap.mp4", startFrom: 0.1, scrim: 0.30 },
+  { from: 634, to: 646, clip: "clips/c15_hinge_ind_prompt.mp4", startFrom: 0.2, scrim: 0.34 },
+  { from: 646, to: 658, clip: "clips/c14_bumble_ind_cab.mp4", startFrom: 0.2, scrim: 0.34 },
+  { from: 658, to: 670, clip: "clips/c13_tinder_ind_card.mp4", startFrom: 0.2, scrim: 0.34 },
+  { from: 670, to: 684, clip: "clips/c16_hinge_ind_guy.mp4", startFrom: 0.2, scrim: 0.34 },
+  { from: 684, to: 734, clip: "clips/c17_blr_badge_tap.mp4", startFrom: 0.2, scrim: 0.30, zoomStart: 1.0, zoomEnd: 1.04 },
+  { from: 734, to: 785, clip: "clips/c18_blr_amz_desk.mp4", startFrom: 0.2, scrim: 0.30, zoomStart: 1.0, zoomEnd: 1.03 },
 
-  // Hard Drop Punchline (27.15s - 31.30s)
-  { from: 652, to: 691 }, // BLACKOUT: Clearly it isn't.
-  { from: 691, to: 722, clip: "clips/c13_blr_techie_window.mp4", startFrom: 0.2, scrim: 0.30 },
-  { from: 722, to: 751, clip: "clips/c16_man_tired.mp4", startFrom: 0.5, scrim: 0.30 },
+  // Hard Drop Punchline (32.71s - 37.67s -> frames 785 - 904)
+  { from: 785, to: 822 }, // BLACKOUT: Clearly it isn't.
+  { from: 822, to: 862, clip: "clips/c20_blr_cab_traffic.mp4", startFrom: 0.2, scrim: 0.30 },
+  { from: 862, to: 904, clip: "clips/c21_ind_couch_tired.mp4", startFrom: 0.2, scrim: 0.30 },
 
-  // Step 2: Uninstall (31.30s - 37.25s)
-  { from: 751, to: 774, clip: "clips/c04_alone_phone.mp4", startFrom: 2.2, scrim: 0.34 },
-  { from: 774, to: 802, clip: "clips/c05_phone_scroll.mp4", startFrom: 4.0, scrim: 0.34, playbackRate: 1.4 },
-  { from: 802, to: 894, clip: "clips/c17_rain_window.mp4", startFrom: 0.5, scrim: 0.30, zoomStart: 1.0, zoomEnd: 1.05 },
+  // Step 2: Uninstall (37.67s - 45.00s -> frames 904 - 1080)
+  { from: 904, to: 932, clip: "clips/c19_blr_cafe_barista.mp4", startFrom: 0.2, scrim: 0.34 },
+  { from: 932, to: 960, clip: "clips/c05_ind_app_tap.mp4", startFrom: 0.1, scrim: 0.34 },
+  { from: 960, to: 1080, clip: "clips/c22_rain_monsoon.mp4", startFrom: 0.3, scrim: 0.30, zoomStart: 1.0, zoomEnd: 1.05 },
 
-  // Step 3: Nayaab + Outro Song Montage (37.25s - 53.63s)
-  { from: 894, to: 938 }, // BLACKOUT: STEP 3: -> NAYAAB.
-  { from: 938, to: 970, clip: "clips/c18_chaayos_enter.mp4", startFrom: 0.2, scrim: 0.24, zoomStart: 1.0, zoomEnd: 1.04 },
-  { from: 970, to: 998, clip: "clips/c19_chai_pour.mp4", startFrom: 0.5, scrim: 0.24, zoomStart: 1.0, zoomEnd: 1.04 },
-  { from: 998, to: 1044, clip: "clips/c20_friends_table.mp4", startFrom: 0.2, scrim: 0.26, zoomStart: 1.0, zoomEnd: 1.03 },
-  { from: 1044, to: 1080, clip: "clips/c21_chaayos_tray.mp4", startFrom: 0.2, scrim: 0.26 },
-  { from: 1080, to: 1112, clip: "clips/c22_chaayos_polo.mp4", startFrom: 0.2, scrim: 0.26 },
+  // Step 3: Nayaab + Outro Song Montage (45.00s - 61.64s -> frames 1080 - 1479)
+  { from: 1080, to: 1124 }, // BLACKOUT: STEP 3: -> NAYAAB.
+  { from: 1124, to: 1164, clip: "clips/c23_chaayos_enter.mp4", startFrom: 0.2, scrim: 0.24, zoomStart: 1.0, zoomEnd: 1.04 },
+  { from: 1164, to: 1204, clip: "clips/c25_chai_tandoori.mp4", startFrom: 0.2, scrim: 0.24, zoomStart: 1.0, zoomEnd: 1.04 },
+  { from: 1204, to: 1244, clip: "clips/c26_redlabel_tray.mp4", startFrom: 0.8, scrim: 0.26, zoomStart: 1.0, zoomEnd: 1.03 },
+  { from: 1244, to: 1278, clip: "clips/c28_chaayos_tray.mp4", startFrom: 0.2, scrim: 0.26 },
+  { from: 1278, to: 1308, clip: "clips/c29_chaayos_polo.mp4", startFrom: 0.2, scrim: 0.26 },
 
-  // Outro Rock Chorus Rapid Cuts (46.33s - 50.20s = frames 1112 - 1205)
-  { from: 1112, to: 1125, clip: "clips/c23_chai_kulhad_tapri.mp4", startFrom: 0.2, scrim: 0.22 },
-  { from: 1125, to: 1137, clip: "clips/c24_chai_steam.mp4", startFrom: 0.2, scrim: 0.22 },
-  { from: 1137, to: 1150, clip: "clips/c25_chaicafe_smiles.mp4", startFrom: 0.2, scrim: 0.22 },
-  { from: 1150, to: 1163, clip: "clips/c20_friends_table.mp4", startFrom: 2.5, scrim: 0.22 },
-  { from: 1163, to: 1176, clip: "clips/c19_chai_pour.mp4", startFrom: 3.0, scrim: 0.22 },
-  { from: 1176, to: 1190, clip: "clips/c01_church_st_night.mp4", startFrom: 4.5, scrim: 0.22 },
-  { from: 1190, to: 1205, clip: "clips/c26_friends_chat.mp4", startFrom: 0.3, scrim: 0.22 },
+  // Outro Rock Chorus Rapid Cuts (54.50s - 58.25s = frames 1308 - 1398)
+  { from: 1308, to: 1321, clip: "clips/c30_chai_tapri_qr.mp4", startFrom: 0.2, scrim: 0.22 },
+  { from: 1321, to: 1334, clip: "clips/c24_chai_kulhad_pour.mp4", startFrom: 0.2, scrim: 0.22 },
+  { from: 1334, to: 1347, clip: "clips/c31_bumble_cafe_friends.mp4", startFrom: 0.2, scrim: 0.22 },
+  { from: 1347, to: 1360, clip: "clips/c32_kolkata_chai_friends.mp4", startFrom: 0.2, scrim: 0.22 },
+  { from: 1360, to: 1373, clip: "clips/c33_chaicafe_smiles.mp4", startFrom: 0.2, scrim: 0.22 },
+  { from: 1373, to: 1386, clip: "clips/c34_chai_vendor_hand.mp4", startFrom: 0.2, scrim: 0.22 },
+  { from: 1386, to: 1398, clip: "clips/c27_redlabel_friends.mp4", startFrom: 0.2, scrim: 0.22 },
 
-  // Final Blackout End Card (50.20s - 53.63s)
-  { from: 1205, to: TOTAL_FRAMES }, // BLACKOUT: nayaab.
+  // Final Blackout End Card (58.25s - 61.64s)
+  { from: 1398, to: TOTAL_FRAMES }, // BLACKOUT: nayaab.
 ];
 
 export const TEXT_BLOCKS: TextBlock[] = [
@@ -100,15 +101,15 @@ export const TEXT_BLOCKS: TextBlock[] = [
   {
     id: "hook_a1",
     from: 2,
-    to: 24,
+    to: 35,
     x: "50%",
     y: "50%",
     spans: [{ text: "Bangalore...", variant: "bold", size: 84 }],
   },
   {
     id: "hook_a2",
-    from: 24,
-    to: 40,
+    from: 35,
+    to: 55,
     x: "50%",
     y: "50%",
     pop: false,
@@ -116,8 +117,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "hook_a3",
-    from: 40,
-    to: 60,
+    from: 55,
+    to: 73,
     x: "50%",
     y: "50%",
     pop: false,
@@ -127,16 +128,16 @@ export const TEXT_BLOCKS: TextBlock[] = [
   // 2. Hook B
   {
     id: "hook_b1",
-    from: 63,
-    to: 78,
+    from: 75,
+    to: 94,
     x: "50%",
     y: "50%",
     spans: [{ text: "There are people", variant: "bold", size: 82 }],
   },
   {
     id: "hook_b2",
-    from: 78,
-    to: 102,
+    from: 94,
+    to: 118,
     x: "50%",
     y: "50%",
     pop: false,
@@ -144,32 +145,32 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "hook_b3",
-    from: 102,
-    to: 126,
+    from: 118,
+    to: 140,
     x: "50%",
     y: "50%",
     spans: [{ text: "but you still want to meet", variant: "bold", size: 80 }],
   },
   {
     id: "hook_b4",
-    from: 126,
-    to: 144,
+    from: 140,
+    to: 162,
     x: "50%",
     y: "50%",
     spans: [{ text: "PEOPLE", variant: "condensed", size: 320, kern: "-0.04em" }],
   },
   {
     id: "hook_b5_top",
-    from: 144,
-    to: 179,
+    from: 162,
+    to: 198,
     x: "50%",
     y: "31%",
     spans: [{ text: "LIKE,", variant: "bold", size: 60 }],
   },
   {
     id: "hook_b5_main",
-    from: 144,
-    to: 179,
+    from: 162,
+    to: 198,
     x: "50%",
     y: "56%",
     spans: [{ text: "YOUR PEOPLE.", variant: "condensed", size: 300, kern: "-0.045em" }],
@@ -178,16 +179,16 @@ export const TEXT_BLOCKS: TextBlock[] = [
   // 3. Step 1 Intro
   {
     id: "step1_black",
-    from: 179,
-    to: 201,
+    from: 198,
+    to: 223,
     x: "50%",
     y: "50%",
     spans: [{ text: "STEP 1:", variant: "condensed", size: 280, kern: "-0.04em" }],
   },
   {
     id: "step1_saas",
-    from: 201,
-    to: 230,
+    from: 223,
+    to: 262,
     x: "50%",
     y: "50%",
     spans: [
@@ -197,8 +198,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "step1_city",
-    from: 230,
-    to: 282,
+    from: 262,
+    to: 345,
     x: "11%",
     y: "35%",
     anchor: "topLeft",
@@ -207,8 +208,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "step1_everything",
-    from: 258,
-    to: 282,
+    from: 315,
+    to: 345,
     x: "88%",
     y: "66%",
     anchor: "bottomRight",
@@ -222,8 +223,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   // 4. Step 1 Montage
   {
     id: "s1_awkward",
-    from: 282,
-    to: 312,
+    from: 345,
+    to: 380,
     x: "50%",
     y: "50%",
     spans: [
@@ -233,16 +234,16 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "s1_software",
-    from: 312,
-    to: 342,
+    from: 380,
+    to: 418,
     x: "50%",
     y: "50%",
     spans: [{ text: "unless software comes in between.", variant: "bold", size: 76 }],
   },
   {
     id: "s1_auto_lbl",
-    from: 342,
-    to: 375,
+    from: 418,
+    to: 460,
     x: "10%",
     y: "28%",
     anchor: "topLeft",
@@ -251,16 +252,16 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "s1_auto",
-    from: 342,
-    to: 375,
+    from: 418,
+    to: 460,
     x: "50%",
     y: "54%",
     spans: [{ text: "CAN'T HAIL AN AUTO,", variant: "condensed", size: 225, kern: "-0.04em" }],
   },
   {
     id: "s1_groceries",
-    from: 375,
-    to: 432,
+    from: 460,
+    to: 526,
     x: "8%",
     y: "42%",
     anchor: "topLeft",
@@ -269,8 +270,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "s1_maid",
-    from: 394,
-    to: 432,
+    from: 496,
+    to: 526,
     x: "92%",
     y: "62%",
     anchor: "bottomRight",
@@ -279,16 +280,16 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "s1_clean",
-    from: 432,
-    to: 452,
+    from: 526,
+    to: 562,
     x: "50%",
     y: "50%",
     spans: [{ text: "can't clean your house", variant: "bold", size: 80 }],
   },
   {
     id: "s1_app_between",
-    from: 452,
-    to: 476,
+    from: 562,
+    to: 594,
     x: "50%",
     y: "50%",
     spans: [
@@ -301,64 +302,64 @@ export const TEXT_BLOCKS: TextBlock[] = [
   // 5. Luma, Bumble, Tinder, Hinge
   {
     id: "s1_naturally",
-    from: 476,
-    to: 506,
+    from: 594,
+    to: 634,
     x: "50%",
     y: "50%",
     spans: [{ text: "So naturally, you get on", variant: "bold", size: 80 }],
   },
   {
     id: "app_luma",
-    from: 506,
-    to: 518,
+    from: 634,
+    to: 646,
     x: "50%",
     y: "50%",
     spans: [{ text: "LUMA", variant: "condensed", size: 320, kern: "-0.04em" }],
   },
   {
     id: "app_bumble",
-    from: 518,
-    to: 530,
+    from: 646,
+    to: 658,
     x: "50%",
     y: "50%",
     spans: [{ text: "BUMBLE", variant: "condensed", size: 320, kern: "-0.04em" }],
   },
   {
     id: "app_tinder",
-    from: 530,
-    to: 542,
+    from: 658,
+    to: 670,
     x: "50%",
     y: "50%",
     spans: [{ text: "TINDER", variant: "condensed", size: 320, kern: "-0.04em" }],
   },
   {
     id: "app_hinge",
-    from: 542,
-    to: 560,
+    from: 670,
+    to: 684,
     x: "50%",
     y: "50%",
     spans: [{ text: "HINGE", variant: "condensed", size: 320, kern: "-0.04em" }],
   },
   {
     id: "s1_guys",
-    from: 560,
-    to: 605,
+    from: 684,
+    to: 734,
     x: "50%",
     y: "50%",
     spans: [{ text: "built by guys who treat human connection", variant: "bold", size: 72 }],
   },
   {
     id: "s1_opt_top",
-    from: 605,
-    to: 652,
+    from: 734,
+    to: 785,
     x: "50%",
     y: "35%",
     spans: [{ text: "like an", variant: "bold", size: 64 }],
   },
   {
     id: "s1_opt_main",
-    from: 605,
-    to: 652,
+    from: 734,
+    to: 785,
     x: "50%",
     y: "55%",
     spans: [{ text: "OPTIMIZATION PROBLEM.", variant: "condensed", size: 205, kern: "-0.045em" }],
@@ -367,8 +368,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   // 6. Deadpan Punchline
   {
     id: "punch_isnt",
-    from: 652,
-    to: 691,
+    from: 785,
+    to: 822,
     x: "50%",
     y: "50%",
     spans: [
@@ -378,16 +379,16 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "punch_very",
-    from: 691,
-    to: 716,
+    from: 822,
+    to: 854,
     x: "50%",
     y: "50%",
     spans: [{ text: "And very clearly,", variant: "bold", size: 82 }],
   },
   {
     id: "punch_city",
-    from: 716,
-    to: 751,
+    from: 854,
+    to: 904,
     x: "50%",
     y: "50%",
     spans: [{ text: "it doesn't work in this city.", variant: "bold", size: 82 }],
@@ -396,16 +397,16 @@ export const TEXT_BLOCKS: TextBlock[] = [
   // 7. Step 2: Uninstall
   {
     id: "s2_head",
-    from: 751,
-    to: 774,
+    from: 904,
+    to: 932,
     x: "50%",
     y: "50%",
     spans: [{ text: "STEP 2:", variant: "condensed", size: 280, kern: "-0.04em" }],
   },
   {
     id: "s2_un_lbl",
-    from: 774,
-    to: 802,
+    from: 932,
+    to: 965,
     x: "10%",
     y: "27%",
     anchor: "topLeft",
@@ -414,16 +415,16 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "s2_uninstall",
-    from: 774,
-    to: 802,
+    from: 932,
+    to: 965,
     x: "50%",
     y: "54%",
     spans: [{ text: "UNINSTALL.", variant: "condensed", size: 300, kern: "-0.04em" }],
   },
   {
     id: "s2_everything",
-    from: 802,
-    to: 840,
+    from: 965,
+    to: 1012,
     x: "50%",
     y: "50%",
     spans: [
@@ -433,8 +434,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "s2_myth",
-    from: 840,
-    to: 894,
+    from: 1012,
+    to: 1080,
     x: "50%",
     y: "50%",
     spans: [
@@ -447,40 +448,40 @@ export const TEXT_BLOCKS: TextBlock[] = [
   // 8. Step 3: Nayaab
   {
     id: "s3_head",
-    from: 894,
-    to: 916,
+    from: 1080,
+    to: 1104,
     x: "50%",
     y: "50%",
     spans: [{ text: "STEP 3:", variant: "condensed", size: 280, kern: "-0.04em" }],
   },
   {
     id: "s3_nayaab",
-    from: 916,
-    to: 938,
+    from: 1104,
+    to: 1124,
     x: "50%",
     y: "50%",
     spans: [{ text: "NAYAAB.", variant: "condensed", size: 320, kern: "-0.04em" }],
   },
   {
     id: "s3_download",
-    from: 938,
-    to: 968,
+    from: 1124,
+    to: 1166,
     x: "50%",
     y: "50%",
     spans: [{ text: "You download Nayaab", variant: "bold", size: 82 }],
   },
   {
     id: "s3_watching",
-    from: 968,
-    to: 998,
+    from: 1166,
+    to: 1206,
     x: "50%",
     y: "50%",
     spans: [{ text: "watching this ad,", variant: "bold", size: 82 }],
   },
   {
     id: "s3_3folks",
-    from: 998,
-    to: 1055,
+    from: 1206,
+    to: 1244,
     x: "10%",
     y: "28%",
     anchor: "topLeft",
@@ -489,8 +490,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "s3_chai",
-    from: 1028,
-    to: 1055,
+    from: 1226,
+    to: 1244,
     x: "88%",
     y: "72%",
     anchor: "bottomRight",
@@ -499,8 +500,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "s3_riemann",
-    from: 1055,
-    to: 1090,
+    from: 1244,
+    to: 1280,
     x: "50%",
     y: "50%",
     spans: [
@@ -510,8 +511,8 @@ export const TEXT_BLOCKS: TextBlock[] = [
   },
   {
     id: "s3_chaayos",
-    from: 1090,
-    to: 1112,
+    from: 1280,
+    to: 1308,
     x: "50%",
     y: "50%",
     spans: [{ text: "at Chaayos.", variant: "bold", size: 96 }],
@@ -520,16 +521,16 @@ export const TEXT_BLOCKS: TextBlock[] = [
   // 9. Outro Chorus Hollow Impact (EASIER-style!)
   {
     id: "outro_hollow",
-    from: 1112,
-    to: 1205,
+    from: 1308,
+    to: 1398,
     x: "50%",
     y: "52%",
     spans: [{ text: "YOUR PEOPLE", variant: "hollow", size: 325, kern: "-0.04em" }],
   },
   {
     id: "outro_step3",
-    from: 1137,
-    to: 1205,
+    from: 1334,
+    to: 1398,
     x: "25%",
     y: "44%",
     spans: [{ text: "STEP 3:", variant: "bold", size: 70 }],
@@ -538,7 +539,7 @@ export const TEXT_BLOCKS: TextBlock[] = [
   // 10. Final Blackout End Card (echoing "beginning.")
   {
     id: "end_nayaab",
-    from: 1205,
+    from: 1398,
     to: TOTAL_FRAMES,
     x: "50%",
     y: "50%",
