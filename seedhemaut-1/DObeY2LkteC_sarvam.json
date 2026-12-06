@@ -1,0 +1,961 @@
+{
+  "codemix": {
+    "request_id": "20261206_72027415-1626-44f2-b849-1ef339fd943a",
+    "transcript": "शुरुआत सीधे मौत से नहीं होती।\nशुरुआत होती है एक सवाल से।\nतो सवाल पूछा जाता है कि...\nअरे किस चीज़ का wait कर रहे हो?\nकिस चीज़ का इंतज़ार है?\nशायद तू wait कर रहा है सही मौके का, कि कब घर वालों से permission मिले ताकि तू वो कर सके जो तेरे को ज़िंदगी में हमेशा से करना है। या तू wait कर रहा है।\nया तू wait कर रहा है inspiration का।\nअपनी mental state के सही होने का।\nदुनिया से किसी तरीके के इशारे का।\nWhat are you waiting for?",
+    "timestamps": null,
+    "words": [
+      {
+        "text": "शुरुआत",
+        "start": 1.354,
+        "end": 1.713
+      },
+      {
+        "text": "सीधे",
+        "start": 1.713,
+        "end": 2.027
+      },
+      {
+        "text": "मौत",
+        "start": 2.031,
+        "end": 2.218
+      },
+      {
+        "text": "से",
+        "start": 2.218,
+        "end": 2.353
+      },
+      {
+        "text": "नहीं",
+        "start": 2.358,
+        "end": 2.581
+      },
+      {
+        "text": "होती।",
+        "start": 2.581,
+        "end": 2.985
+      },
+      {
+        "text": "शुरुआत",
+        "start": 4.348,
+        "end": 5.0
+      },
+      {
+        "text": "होती",
+        "start": 5.745,
+        "end": 5.969
+      },
+      {
+        "text": "है",
+        "start": 6.002,
+        "end": 6.016
+      },
+      {
+        "text": "एक",
+        "start": 6.02,
+        "end": 6.146
+      },
+      {
+        "text": "सवाल",
+        "start": 6.146,
+        "end": 6.537
+      },
+      {
+        "text": "से।",
+        "start": 6.545,
+        "end": 6.774
+      },
+      {
+        "text": "तो",
+        "start": 8.972,
+        "end": 9.058
+      },
+      {
+        "text": "सवाल",
+        "start": 9.058,
+        "end": 9.457
+      },
+      {
+        "text": "पूछा",
+        "start": 9.469,
+        "end": 9.753
+      },
+      {
+        "text": "जाता",
+        "start": 9.753,
+        "end": 10.013
+      },
+      {
+        "text": "है",
+        "start": 10.013,
+        "end": 10.201
+      },
+      {
+        "text": "कि...",
+        "start": 10.249,
+        "end": 10.363
+      },
+      {
+        "text": "अरे",
+        "start": 10.374,
+        "end": 10.574
+      },
+      {
+        "text": "किस",
+        "start": 10.574,
+        "end": 10.747
+      },
+      {
+        "text": "चीज़",
+        "start": 10.751,
+        "end": 10.963
+      },
+      {
+        "text": "का",
+        "start": 10.981,
+        "end": 11.059
+      },
+      {
+        "text": "wait",
+        "start": 11.059,
+        "end": 11.32
+      },
+      {
+        "text": "कर",
+        "start": 11.32,
+        "end": 11.403
+      },
+      {
+        "text": "रहे",
+        "start": 11.42,
+        "end": 11.531
+      },
+      {
+        "text": "हो?",
+        "start": 11.544,
+        "end": 11.735
+      },
+      {
+        "text": "किस",
+        "start": 12.372,
+        "end": 12.544
+      },
+      {
+        "text": "चीज़",
+        "start": 12.561,
+        "end": 12.768
+      },
+      {
+        "text": "का",
+        "start": 12.791,
+        "end": 12.84
+      },
+      {
+        "text": "इंतज़ार",
+        "start": 12.84,
+        "end": 13.25
+      },
+      {
+        "text": "है?",
+        "start": 13.278,
+        "end": 13.481
+      },
+      {
+        "text": "शायद",
+        "start": 14.13,
+        "end": 14.67
+      },
+      {
+        "text": "तू",
+        "start": 14.894,
+        "end": 14.976
+      },
+      {
+        "text": "wait",
+        "start": 14.976,
+        "end": 15.255
+      },
+      {
+        "text": "कर",
+        "start": 15.255,
+        "end": 15.344
+      },
+      {
+        "text": "रहा",
+        "start": 15.361,
+        "end": 15.508
+      },
+      {
+        "text": "है",
+        "start": 15.555,
+        "end": 15.739
+      },
+      {
+        "text": "सही",
+        "start": 15.739,
+        "end": 15.993
+      },
+      {
+        "text": "मौके",
+        "start": 15.993,
+        "end": 16.307
+      },
+      {
+        "text": "का,",
+        "start": 16.315,
+        "end": 16.573
+      },
+      {
+        "text": "कि",
+        "start": 16.621,
+        "end": 16.748
+      },
+      {
+        "text": "कब",
+        "start": 16.767,
+        "end": 16.976
+      },
+      {
+        "text": "घर",
+        "start": 16.976,
+        "end": 17.111
+      },
+      {
+        "text": "वालों",
+        "start": 17.174,
+        "end": 17.37
+      },
+      {
+        "text": "से",
+        "start": 17.37,
+        "end": 17.504
+      },
+      {
+        "text": "permission",
+        "start": 17.517,
+        "end": 17.935
+      },
+      {
+        "text": "मिले",
+        "start": 17.938,
+        "end": 18.183
+      },
+      {
+        "text": "ताकि",
+        "start": 18.199,
+        "end": 18.397
+      },
+      {
+        "text": "तू",
+        "start": 18.441,
+        "end": 18.517
+      },
+      {
+        "text": "वो",
+        "start": 18.522,
+        "end": 18.687
+      },
+      {
+        "text": "कर",
+        "start": 18.697,
+        "end": 18.804
+      },
+      {
+        "text": "सके",
+        "start": 18.817,
+        "end": 19.088
+      },
+      {
+        "text": "जो",
+        "start": 19.098,
+        "end": 19.176
+      },
+      {
+        "text": "तेरे",
+        "start": 19.215,
+        "end": 19.328
+      },
+      {
+        "text": "को",
+        "start": 19.366,
+        "end": 19.41
+      },
+      {
+        "text": "ज़िंदगी",
+        "start": 19.41,
+        "end": 19.77
+      },
+      {
+        "text": "में",
+        "start": 19.811,
+        "end": 19.86
+      },
+      {
+        "text": "हमेशा",
+        "start": 19.86,
+        "end": 20.161
+      },
+      {
+        "text": "से",
+        "start": 20.161,
+        "end": 20.302
+      },
+      {
+        "text": "करना",
+        "start": 20.31,
+        "end": 20.55
+      },
+      {
+        "text": "है।",
+        "start": 20.597,
+        "end": 20.786
+      },
+      {
+        "text": "या",
+        "start": 21.758,
+        "end": 21.966
+      },
+      {
+        "text": "तू",
+        "start": 21.974,
+        "end": 22.074
+      },
+      {
+        "text": "wait",
+        "start": 22.105,
+        "end": 22.345
+      },
+      {
+        "text": "कर",
+        "start": 22.353,
+        "end": 22.44
+      },
+      {
+        "text": "रहा",
+        "start": 22.447,
+        "end": 22.591
+      },
+      {
+        "text": "है।",
+        "start": 22.591,
+        "end": 22.846
+      },
+      {
+        "text": "या",
+        "start": 22.863,
+        "end": 22.991
+      },
+      {
+        "text": "तू",
+        "start": 23.001,
+        "end": 23.066
+      },
+      {
+        "text": "wait",
+        "start": 23.067,
+        "end": 23.3
+      },
+      {
+        "text": "कर",
+        "start": 23.3,
+        "end": 23.387
+      },
+      {
+        "text": "रहा",
+        "start": 23.393,
+        "end": 23.514
+      },
+      {
+        "text": "है",
+        "start": 23.565,
+        "end": 23.577
+      },
+      {
+        "text": "inspiration",
+        "start": 23.577,
+        "end": 24.166
+      },
+      {
+        "text": "का।",
+        "start": 24.18,
+        "end": 24.435
+      },
+      {
+        "text": "अपनी",
+        "start": 25.213,
+        "end": 25.478
+      },
+      {
+        "text": "mental",
+        "start": 25.478,
+        "end": 25.792
+      },
+      {
+        "text": "state",
+        "start": 25.792,
+        "end": 26.106
+      },
+      {
+        "text": "के",
+        "start": 26.118,
+        "end": 26.199
+      },
+      {
+        "text": "सही",
+        "start": 26.199,
+        "end": 26.447
+      },
+      {
+        "text": "होने",
+        "start": 26.461,
+        "end": 26.666
+      },
+      {
+        "text": "का।",
+        "start": 26.68,
+        "end": 26.95
+      },
+      {
+        "text": "दुनिया",
+        "start": 27.85,
+        "end": 28.263
+      },
+      {
+        "text": "से",
+        "start": 28.263,
+        "end": 28.587
+      },
+      {
+        "text": "किसी",
+        "start": 28.59,
+        "end": 28.854
+      },
+      {
+        "text": "तरीके",
+        "start": 28.88,
+        "end": 29.214
+      },
+      {
+        "text": "के",
+        "start": 29.252,
+        "end": 29.349
+      },
+      {
+        "text": "इशारे",
+        "start": 29.361,
+        "end": 29.781
+      },
+      {
+        "text": "का।",
+        "start": 29.813,
+        "end": 30.05
+      },
+      {
+        "text": "What",
+        "start": 31.191,
+        "end": 31.35
+      },
+      {
+        "text": "are",
+        "start": 31.35,
+        "end": 31.492
+      },
+      {
+        "text": "you",
+        "start": 31.53,
+        "end": 31.575
+      },
+      {
+        "text": "waiting",
+        "start": 31.575,
+        "end": 31.867
+      },
+      {
+        "text": "for?",
+        "start": 31.909,
+        "end": 32.055
+      }
+    ],
+    "diarized_transcript": null,
+    "language_code": "hi-IN",
+    "language_probability": null,
+    "audio_hash": "32de2e7d57488e05bfba93a1dd21fc69",
+    "audio_mime": "audio/wav"
+  },
+  "translit": {
+    "request_id": "20261206_109dd626-c19c-47ca-982f-183013017acb",
+    "transcript": "Shuruat seedha maut se nahi hoti.\nShuruat hoti ek sawal se.\nTo sawal poocha jata hai ki.\nAbe kis cheez ka wait kar rahe ho?\nKis cheez ka intezar hai?\nShayad tu wait kar raha hai sahi mauke ka ki kab ghar walon se permission mile taki tu wo kar sake jo tere ko zindagi mein hamesha se karna hai. Ya tu wait kar raha hai, ya tu wait kar raha hai inspiration ka, apni mental state ke sahi hone ka, duniya se kisi tareeke ke ishaare ka. What are you waiting for?",
+    "timestamps": null,
+    "words": [
+      {
+        "text": "Shuruat",
+        "start": 1.354,
+        "end": 1.713
+      },
+      {
+        "text": "seedha",
+        "start": 1.713,
+        "end": 2.027
+      },
+      {
+        "text": "maut",
+        "start": 2.031,
+        "end": 2.243
+      },
+      {
+        "text": "se",
+        "start": 2.243,
+        "end": 2.358
+      },
+      {
+        "text": "nahi",
+        "start": 2.358,
+        "end": 2.581
+      },
+      {
+        "text": "hoti.",
+        "start": 2.581,
+        "end": 2.985
+      },
+      {
+        "text": "Shuruat",
+        "start": 4.348,
+        "end": 5.028
+      },
+      {
+        "text": "hoti",
+        "start": 5.745,
+        "end": 6.009
+      },
+      {
+        "text": "ek",
+        "start": 6.009,
+        "end": 6.153
+      },
+      {
+        "text": "sawal",
+        "start": 6.153,
+        "end": 6.548
+      },
+      {
+        "text": "se.",
+        "start": 6.548,
+        "end": 6.774
+      },
+      {
+        "text": "To",
+        "start": 8.972,
+        "end": 9.058
+      },
+      {
+        "text": "sawal",
+        "start": 9.058,
+        "end": 9.457
+      },
+      {
+        "text": "poocha",
+        "start": 9.469,
+        "end": 9.753
+      },
+      {
+        "text": "jata",
+        "start": 9.753,
+        "end": 10.013
+      },
+      {
+        "text": "hai",
+        "start": 10.013,
+        "end": 10.215
+      },
+      {
+        "text": "ki.",
+        "start": 10.267,
+        "end": 10.363
+      },
+      {
+        "text": "Abe",
+        "start": 10.374,
+        "end": 10.574
+      },
+      {
+        "text": "kis",
+        "start": 10.574,
+        "end": 10.747
+      },
+      {
+        "text": "cheez",
+        "start": 10.751,
+        "end": 10.963
+      },
+      {
+        "text": "ka",
+        "start": 10.981,
+        "end": 11.059
+      },
+      {
+        "text": "wait",
+        "start": 11.059,
+        "end": 11.32
+      },
+      {
+        "text": "kar",
+        "start": 11.32,
+        "end": 11.389
+      },
+      {
+        "text": "rahe",
+        "start": 11.405,
+        "end": 11.547
+      },
+      {
+        "text": "ho?",
+        "start": 11.547,
+        "end": 11.749
+      },
+      {
+        "text": "Kis",
+        "start": 12.372,
+        "end": 12.544
+      },
+      {
+        "text": "cheez",
+        "start": 12.561,
+        "end": 12.768
+      },
+      {
+        "text": "ka",
+        "start": 12.791,
+        "end": 12.847
+      },
+      {
+        "text": "intezar",
+        "start": 12.847,
+        "end": 13.25
+      },
+      {
+        "text": "hai?",
+        "start": 13.278,
+        "end": 13.481
+      },
+      {
+        "text": "Shayad",
+        "start": 14.13,
+        "end": 14.684
+      },
+      {
+        "text": "tu",
+        "start": 14.889,
+        "end": 14.968
+      },
+      {
+        "text": "wait",
+        "start": 14.968,
+        "end": 15.241
+      },
+      {
+        "text": "kar",
+        "start": 15.254,
+        "end": 15.336
+      },
+      {
+        "text": "raha",
+        "start": 15.344,
+        "end": 15.508
+      },
+      {
+        "text": "hai",
+        "start": 15.555,
+        "end": 15.742
+      },
+      {
+        "text": "sahi",
+        "start": 15.742,
+        "end": 15.993
+      },
+      {
+        "text": "mauke",
+        "start": 15.993,
+        "end": 16.307
+      },
+      {
+        "text": "ka",
+        "start": 16.315,
+        "end": 16.573
+      },
+      {
+        "text": "ki",
+        "start": 16.621,
+        "end": 16.762
+      },
+      {
+        "text": "kab",
+        "start": 16.767,
+        "end": 16.963
+      },
+      {
+        "text": "ghar",
+        "start": 16.975,
+        "end": 17.125
+      },
+      {
+        "text": "walon",
+        "start": 17.189,
+        "end": 17.37
+      },
+      {
+        "text": "se",
+        "start": 17.37,
+        "end": 17.504
+      },
+      {
+        "text": "permission",
+        "start": 17.517,
+        "end": 17.921
+      },
+      {
+        "text": "mile",
+        "start": 17.938,
+        "end": 18.183
+      },
+      {
+        "text": "taki",
+        "start": 18.199,
+        "end": 18.397
+      },
+      {
+        "text": "tu",
+        "start": 18.441,
+        "end": 18.517
+      },
+      {
+        "text": "wo",
+        "start": 18.522,
+        "end": 18.687
+      },
+      {
+        "text": "kar",
+        "start": 18.697,
+        "end": 18.797
+      },
+      {
+        "text": "sake",
+        "start": 18.817,
+        "end": 19.088
+      },
+      {
+        "text": "jo",
+        "start": 19.098,
+        "end": 19.176
+      },
+      {
+        "text": "tere",
+        "start": 19.215,
+        "end": 19.328
+      },
+      {
+        "text": "ko",
+        "start": 19.366,
+        "end": 19.41
+      },
+      {
+        "text": "zindagi",
+        "start": 19.41,
+        "end": 19.749
+      },
+      {
+        "text": "mein",
+        "start": 19.798,
+        "end": 19.86
+      },
+      {
+        "text": "hamesha",
+        "start": 19.86,
+        "end": 20.161
+      },
+      {
+        "text": "se",
+        "start": 20.161,
+        "end": 20.302
+      },
+      {
+        "text": "karna",
+        "start": 20.31,
+        "end": 20.55
+      },
+      {
+        "text": "hai.",
+        "start": 20.597,
+        "end": 20.814
+      },
+      {
+        "text": "Ya",
+        "start": 21.758,
+        "end": 21.952
+      },
+      {
+        "text": "tu",
+        "start": 21.974,
+        "end": 22.068
+      },
+      {
+        "text": "wait",
+        "start": 22.105,
+        "end": 22.345
+      },
+      {
+        "text": "kar",
+        "start": 22.353,
+        "end": 22.426
+      },
+      {
+        "text": "raha",
+        "start": 22.447,
+        "end": 22.591
+      },
+      {
+        "text": "hai,",
+        "start": 22.591,
+        "end": 22.846
+      },
+      {
+        "text": "ya",
+        "start": 22.863,
+        "end": 22.941
+      },
+      {
+        "text": "tu",
+        "start": 23.001,
+        "end": 23.066
+      },
+      {
+        "text": "wait",
+        "start": 23.067,
+        "end": 23.287
+      },
+      {
+        "text": "kar",
+        "start": 23.3,
+        "end": 23.38
+      },
+      {
+        "text": "raha",
+        "start": 23.393,
+        "end": 23.514
+      },
+      {
+        "text": "hai",
+        "start": 23.565,
+        "end": 23.584
+      },
+      {
+        "text": "inspiration",
+        "start": 23.584,
+        "end": 24.166
+      },
+      {
+        "text": "ka,",
+        "start": 24.18,
+        "end": 24.435
+      },
+      {
+        "text": "apni",
+        "start": 25.213,
+        "end": 25.478
+      },
+      {
+        "text": "mental",
+        "start": 25.478,
+        "end": 25.792
+      },
+      {
+        "text": "state",
+        "start": 25.792,
+        "end": 26.106
+      },
+      {
+        "text": "ke",
+        "start": 26.118,
+        "end": 26.192
+      },
+      {
+        "text": "sahi",
+        "start": 26.192,
+        "end": 26.447
+      },
+      {
+        "text": "hone",
+        "start": 26.461,
+        "end": 26.68
+      },
+      {
+        "text": "ka,",
+        "start": 26.68,
+        "end": 26.95
+      },
+      {
+        "text": "duniya",
+        "start": 27.85,
+        "end": 28.27
+      },
+      {
+        "text": "se",
+        "start": 28.27,
+        "end": 28.587
+      },
+      {
+        "text": "kisi",
+        "start": 28.59,
+        "end": 28.854
+      },
+      {
+        "text": "tareeke",
+        "start": 28.88,
+        "end": 29.251
+      },
+      {
+        "text": "ke",
+        "start": 29.252,
+        "end": 29.368
+      },
+      {
+        "text": "ishaare",
+        "start": 29.368,
+        "end": 29.781
+      },
+      {
+        "text": "ka.",
+        "start": 29.813,
+        "end": 30.064
+      },
+      {
+        "text": "What",
+        "start": 31.199,
+        "end": 31.324
+      },
+      {
+        "text": "are",
+        "start": 31.324,
+        "end": 31.472
+      },
+      {
+        "text": "you",
+        "start": 31.497,
+        "end": 31.575
+      },
+      {
+        "text": "waiting",
+        "start": 31.575,
+        "end": 31.867
+      },
+      {
+        "text": "for?",
+        "start": 31.909,
+        "end": 32.055
+      }
+    ],
+    "diarized_transcript": null,
+    "language_code": "hi-IN",
+    "language_probability": null,
+    "audio_hash": "32de2e7d57488e05bfba93a1dd21fc69",
+    "audio_mime": "audio/wav"
+  }
+}

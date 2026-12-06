@@ -1,0 +1,14 @@
+.env
+.env.local
+.env.*.local
+.DS_Store
+.remotion/
+node_modules/
+
+.bayaan/reference/*/frames/
+.bayaan/reference/*/.palette-samples.rgb
+.bayaan/reference/*/.source
+.bayaan/backups/
+.bayaan/zoom/
+.bayaan/diffs/
+.bayaan/renders/

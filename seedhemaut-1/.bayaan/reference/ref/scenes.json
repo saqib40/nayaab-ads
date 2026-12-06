@@ -1,0 +1,147 @@
+{
+  "threshold": 0.085,
+  "duration": 32.233,
+  "cuts": [
+    {
+      "time": 3.133,
+      "score": 0.095
+    },
+    {
+      "time": 6.5,
+      "score": 0.124
+    },
+    {
+      "time": 9.967,
+      "score": 0.137
+    },
+    {
+      "time": 13.333,
+      "score": 0.152
+    },
+    {
+      "time": 16.8,
+      "score": 0.136
+    },
+    {
+      "time": 17.867,
+      "score": 0.214
+    },
+    {
+      "time": 18.533,
+      "score": 0.087
+    },
+    {
+      "time": 21.667,
+      "score": 0.125
+    },
+    {
+      "time": 23.333,
+      "score": 0.095
+    },
+    {
+      "time": 27.033,
+      "score": 0.131
+    },
+    {
+      "time": 28.033,
+      "score": 0.142
+    },
+    {
+      "time": 29.467,
+      "score": 0.138
+    }
+  ],
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 3.133,
+      "duration": 3.133,
+      "cutScore": null
+    },
+    {
+      "index": 1,
+      "start": 3.133,
+      "end": 6.5,
+      "duration": 3.367,
+      "cutScore": 0.095
+    },
+    {
+      "index": 2,
+      "start": 6.5,
+      "end": 9.967,
+      "duration": 3.467,
+      "cutScore": 0.124
+    },
+    {
+      "index": 3,
+      "start": 9.967,
+      "end": 13.333,
+      "duration": 3.366,
+      "cutScore": 0.137
+    },
+    {
+      "index": 4,
+      "start": 13.333,
+      "end": 16.8,
+      "duration": 3.467,
+      "cutScore": 0.152
+    },
+    {
+      "index": 5,
+      "start": 16.8,
+      "end": 17.867,
+      "duration": 1.067,
+      "cutScore": 0.136
+    },
+    {
+      "index": 6,
+      "start": 17.867,
+      "end": 18.533,
+      "duration": 0.666,
+      "cutScore": 0.214
+    },
+    {
+      "index": 7,
+      "start": 18.533,
+      "end": 21.667,
+      "duration": 3.134,
+      "cutScore": 0.087
+    },
+    {
+      "index": 8,
+      "start": 21.667,
+      "end": 23.333,
+      "duration": 1.666,
+      "cutScore": 0.125
+    },
+    {
+      "index": 9,
+      "start": 23.333,
+      "end": 27.033,
+      "duration": 3.7,
+      "cutScore": 0.095
+    },
+    {
+      "index": 10,
+      "start": 27.033,
+      "end": 28.033,
+      "duration": 1,
+      "cutScore": 0.131
+    },
+    {
+      "index": 11,
+      "start": 28.033,
+      "end": 29.467,
+      "duration": 1.434,
+      "cutScore": 0.142
+    },
+    {
+      "index": 12,
+      "start": 29.467,
+      "end": 32.233,
+      "duration": 2.766,
+      "cutScore": 0.138
+    }
+  ]
+}
