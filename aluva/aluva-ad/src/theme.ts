@@ -2,6 +2,7 @@ import {Easing} from "remotion";
 import {loadFont as loadInter} from "@remotion/google-fonts/Inter";
 import {loadFont as loadNewsreader} from "@remotion/google-fonts/Newsreader";
 import {loadFont as loadMono} from "@remotion/google-fonts/IBMPlexMono";
+import {loadFont as loadPlusJakarta} from "@remotion/google-fonts/PlusJakartaSans";
 
 const inter = loadInter("normal", {
   weights: ["400", "500", "600", "700", "800"],
@@ -23,11 +24,17 @@ const mono = loadMono("normal", {
   subsets: ["latin"],
 });
 
+const plusJakarta = loadPlusJakarta("normal", {
+  weights: ["500", "600", "700"],
+  subsets: ["latin"],
+});
+
 export const fonts = {
   sans: inter.fontFamily,
   serif: newsreader.fontFamily,
   serifItalic: newsreaderItalic.fontFamily,
   mono: mono.fontFamily,
+  caption: plusJakarta.fontFamily,
 } as const;
 
 export const theme = {

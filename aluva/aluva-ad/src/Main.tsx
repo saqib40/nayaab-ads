@@ -1,7 +1,7 @@
 import type {ComponentType} from "react";
 import {Audio} from "@remotion/media";
 import {AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame} from "remotion";
-import {EditorialChrome} from "./components/VoxPrimitives";
+import {CaptionsOverlay, EditorialChrome} from "./components/VoxPrimitives";
 import {DURATION_IN_FRAMES, scenes, type SceneId} from "./timeline";
 import {theme} from "./theme";
 import type {SceneProps} from "./scenes/types";
@@ -66,6 +66,8 @@ export const Main = () => {
         mode={isDarkChapter ? "dark" : "light"}
         progress={frame / DURATION_IN_FRAMES}
       />
+
+      <CaptionsOverlay />
 
       <Audio src={staticFile("audio/underscore.wav")} volume={musicVolume} />
     </AbsoluteFill>

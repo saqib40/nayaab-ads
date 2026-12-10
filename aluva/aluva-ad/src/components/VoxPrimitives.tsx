@@ -10,6 +10,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import {fonts, onTwos, theme} from "../theme";
+import {captions} from "../captions";
 
 /** Subtle paper grain + editorial desk grid backdrop, matching Vox paper/slate canvases. */
 export const PaperBackdrop: React.FC<{
@@ -725,5 +726,71 @@ export const EditorialChrome: React.FC<{
         />
       </div>
     </AbsoluteFill>
+  );
+};
+
+/** Clean editorial Google-Font captions synced word-by-word to Sarvam timestamps. */
+export const CaptionsOverlay: React.FC = () => {
+  const frame = useCurrentFrame();
+  const active = captions.find((c) => frame >= c.from && frame < c.to);
+  if (!active) return null;
+
+  const fadeIn = interpolate(frame, [active.from, active.from + 4], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        bottom: 22,
+        display: "flex",
+        justifyContent: "center",
+        pointerEvents: "none",
+        zIndex: 50,
+        opacity: fadeIn,
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "rgba(18, 20, 26, 0.90)",
+          border: "1px solid rgba(246, 243, 238, 0.16)",
+          borderRadius: 8,
+          padding: "9px 22px",
+          boxShadow: "0 8px 24px rgba(0, 0, 0, 0.28)",
+          maxWidth: 1120,
+          textAlign: "center",
+          fontFamily: fonts.caption,
+          fontSize: 27,
+          fontWeight: 600,
+          lineHeight: 1.32,
+          letterSpacing: "-0.005em",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {active.words.map((w, idx) => {
+          const isCurrent = frame >= w.from && frame < w.to;
+          const isSpoken = frame >= w.to;
+          return (
+            <span
+              key={`${w.from}-${idx}`}
+              style={{
+                color: isCurrent
+                  ? theme.voxYellow
+                  : isSpoken
+                    ? "#F6F3EE"
+                    : "rgba(246, 243, 238, 0.62)",
+              }}
+            >
+              {w.text}
+              {idx < active.words.length - 1 ? " " : ""}
+            </span>
+          );
+        })}
+      </div>
+    </div>
   );
 };
