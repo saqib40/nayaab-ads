@@ -1,0 +1,25 @@
+{
+  "name": "aluva-ad",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vox-inspired Remotion explainer & demo ad for Aluva, scaffolded with bayaan",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "build": "remotion bundle src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render src/index.ts AluvaDemo out/aluva-ad.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/media": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "duration": 261.48,
+  "fps": 23.976,
+  "width": 1280,
+  "height": 720,
+  "videoCodec": "av1",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2",
+  "audioStreams": [
+    {
+      "index": 1,
+      "codec": "aac",
+      "sampleRate": 44100,
+      "channels": 2,
+      "channelLayout": "stereo"
+    }
+  ],
+  "name": "vox-parrots",
+  "source": "dBGw7uXc0eo.mp4",
+  "crop": null
+}
