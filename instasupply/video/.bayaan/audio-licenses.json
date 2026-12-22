@@ -1,0 +1,18 @@
+{
+  "tracks": [
+    {
+      "file": "public/audio/score_bed.wav",
+      "sha256": "dde8c3acb54d4b2809149217c5f99a4bb6bae0f8d2711cde998bd57b889c0ec2",
+      "source": {
+        "file": "public/audio/beat.wav",
+        "sha256": "fd82281b0c56a190fb181018d9c233ce11ef6f2560f1667eb5c44936ae3eba58"
+      },
+      "mixSha256": "43e21854772f6c03e82d07fe860419e7e9d16a532e3e47d656ddd07ca40bc9c8",
+      "title": "Minimalist 96 BPM Percussive Bed",
+      "artist": "Local procedural synthesis",
+      "sourceUrl": "https://github.com/saqib40/bayaan",
+      "license": "Original / local synthesis (no third-party rights)",
+      "creditLine": "Music: locally synthesized minimalist percussive beat"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Local secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Raw supplied footage (keep local)
+assets/
+
+# Bulky / regenerable / third-party local media & renders
+.bayaan/scratch/
+video/out/
+video/build/
+video/public/media/
+video/public/audio/
+video/public/broll/
+
+# Bayaan: keep metadata JSONs, brief & style spec; ignore frames/contact sheets/zoom/inspect/transcripts
+.bayaan/reference/*/frames/
+.bayaan/reference/*/contact-sheet.jpg
+.bayaan/reference/*/.palette-samples.rgb
+.bayaan/reference/*/.source
+.bayaan/backups/
+.bayaan/zoom/
+.bayaan/diffs/
+.bayaan/renders/
+.bayaan/inspect/
+.bayaan/transcripts/
+.bayaan/sync/
+
+# OS
+.DS_Store

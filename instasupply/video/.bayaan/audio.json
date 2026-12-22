@@ -1,0 +1,39 @@
+{
+  "music": {
+    "src": "public/audio/beat.wav",
+    "sections": [
+      {"act": "hook", "fadeIn": 0.02, "fadeOut": 0.0},
+      {"act": "num3", "fadeIn": 0.0, "fadeOut": 0.0},
+      {"act": "num2", "fadeIn": 0.0, "fadeOut": 0.0},
+      {"act": "num1", "fadeIn": 0.0, "fadeOut": 0.04},
+      {"act": "reveal", "fadeIn": 0.01, "fadeOut": 0.0},
+      {"act": "brandTag", "fadeIn": 0.0, "fadeOut": 0.0},
+      {"act": "endCard", "fadeIn": 0.0, "fadeOut": 0.65}
+    ],
+    "license": {
+      "title": "Minimalist 96 BPM Percussive Bed",
+      "artist": "Local procedural synthesis",
+      "sourceUrl": "https://github.com/saqib40/bayaan",
+      "license": "Original / local synthesis (no third-party rights)",
+      "creditLine": "Music: locally synthesized minimalist percussive beat"
+    }
+  },
+  "sfx": [
+    {"type": "tick", "at": "hook.start", "gain": 0.38},
+    {"type": "ui_pop", "at": "num3.start", "gain": 0.42},
+    {"type": "ui_pop", "at": "num2.start", "gain": 0.42},
+    {"type": "ui_pop", "at": "num1.start", "gain": 0.48},
+    {"type": "sub_hit", "at": "reveal.start", "gain": 0.58},
+    {"type": "tick", "at": "reveal.start", "gain": 0.36},
+    {"type": "whoosh", "at": "brandTag.start", "gain": 0.28},
+    {"type": "whoosh", "at": "endCard.start", "gain": 0.26}
+  ],
+  "ducking": {
+    "under": ["vo_main.wav"],
+    "amountDb": -6
+  },
+  "master": {
+    "targetLufs": -14,
+    "truePeakDb": -1.5
+  }
+}

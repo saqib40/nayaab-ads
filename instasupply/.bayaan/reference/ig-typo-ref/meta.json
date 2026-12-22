@@ -1,0 +1,20 @@
+{
+  "duration": 27.277,
+  "fps": 23.976,
+  "width": 1596,
+  "height": 1078,
+  "videoCodec": "vp9",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2",
+  "audioStreams": [
+    {
+      "index": 1,
+      "codec": "aac",
+      "sampleRate": 44100,
+      "channels": 2,
+      "channelLayout": "stereo"
+    }
+  ],
+  "name": "ig-typo-ref",
+  "source": "ref.mp4",
+  "crop": null
+}
