@@ -1,0 +1,42 @@
+# Local secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Raw audition footage (50 GB — keep local)
+assets/
+
+# Bulky / third-party local working media (regenerable)
+work/refs/
+work/audio/
+work/music/
+work/clips/
+work/audit/
+work/sync/previews/
+work/incompetech_catalog.json
+work/transcripts/job_id.txt
+work/transcripts/raw/
+work/transcripts/merged_timeline.md
+
+# Rendered outputs & trimmed audition clips (keep local — private footage + large binaries)
+intro-video/out/
+intro-video/build/
+intro-video/public/clips/
+intro-video/public/audio/
+
+# Bayaan: keep tiny metadata JSONs, style-spec & brief; ignore frames/contact sheets/zoom/inspect
+.bayaan/reference/*/frames/
+.bayaan/reference/*/contact-sheet.jpg
+.bayaan/reference/*/.palette-samples.rgb
+.bayaan/reference/*/.source
+.bayaan/backups/
+.bayaan/zoom/
+.bayaan/diffs/
+.bayaan/renders/
+.bayaan/inspect/
+
+# OS
+.DS_Store

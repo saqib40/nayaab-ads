@@ -1,0 +1,521 @@
+{
+  "threshold": 0.3,
+  "duration": 105.005,
+  "cuts": [
+    {
+      "time": 1.001,
+      "score": 0.485
+    },
+    {
+      "time": 2.035,
+      "score": 0.665
+    },
+    {
+      "time": 3.737,
+      "score": 0.569
+    },
+    {
+      "time": 5.806,
+      "score": 0.441
+    },
+    {
+      "time": 9.376,
+      "score": 0.589
+    },
+    {
+      "time": 10.811,
+      "score": 0.81
+    },
+    {
+      "time": 13.213,
+      "score": 0.351
+    },
+    {
+      "time": 14.748,
+      "score": 0.792
+    },
+    {
+      "time": 15.349,
+      "score": 0.498
+    },
+    {
+      "time": 17.718,
+      "score": 0.935
+    },
+    {
+      "time": 19.453,
+      "score": 0.819
+    },
+    {
+      "time": 22.122,
+      "score": 0.851
+    },
+    {
+      "time": 23.29,
+      "score": 0.829
+    },
+    {
+      "time": 25.125,
+      "score": 0.376
+    },
+    {
+      "time": 26.193,
+      "score": 0.328
+    },
+    {
+      "time": 27.261,
+      "score": 0.379
+    },
+    {
+      "time": 27.327,
+      "score": 1
+    },
+    {
+      "time": 29.263,
+      "score": 0.491
+    },
+    {
+      "time": 34.067,
+      "score": 0.445
+    },
+    {
+      "time": 37.571,
+      "score": 0.431
+    },
+    {
+      "time": 40.841,
+      "score": 0.302
+    },
+    {
+      "time": 44.745,
+      "score": 0.477
+    },
+    {
+      "time": 46.747,
+      "score": 0.64
+    },
+    {
+      "time": 49.917,
+      "score": 0.682
+    },
+    {
+      "time": 54.855,
+      "score": 0.449
+    },
+    {
+      "time": 56.99,
+      "score": 0.558
+    },
+    {
+      "time": 59.793,
+      "score": 0.653
+    },
+    {
+      "time": 62.863,
+      "score": 0.538
+    },
+    {
+      "time": 68.669,
+      "score": 0.531
+    },
+    {
+      "time": 70.103,
+      "score": 0.569
+    },
+    {
+      "time": 74.274,
+      "score": 0.366
+    },
+    {
+      "time": 78.278,
+      "score": 0.516
+    },
+    {
+      "time": 79.513,
+      "score": 0.481
+    },
+    {
+      "time": 81.982,
+      "score": 0.388
+    },
+    {
+      "time": 83.25,
+      "score": 0.487
+    },
+    {
+      "time": 84.751,
+      "score": 0.489
+    },
+    {
+      "time": 85.852,
+      "score": 0.484
+    },
+    {
+      "time": 87.054,
+      "score": 0.405
+    },
+    {
+      "time": 88.622,
+      "score": 0.72
+    },
+    {
+      "time": 93.16,
+      "score": 0.555
+    },
+    {
+      "time": 94.361,
+      "score": 0.527
+    },
+    {
+      "time": 95.195,
+      "score": 0.415
+    },
+    {
+      "time": 97.731,
+      "score": 0.702
+    },
+    {
+      "time": 99.866,
+      "score": 0.903
+    },
+    {
+      "time": 102.002,
+      "score": 0.568
+    },
+    {
+      "time": 104.838,
+      "score": 0.448
+    }
+  ],
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 1.001,
+      "duration": 1.001,
+      "cutScore": null
+    },
+    {
+      "index": 1,
+      "start": 1.001,
+      "end": 2.035,
+      "duration": 1.034,
+      "cutScore": 0.485
+    },
+    {
+      "index": 2,
+      "start": 2.035,
+      "end": 3.737,
+      "duration": 1.702,
+      "cutScore": 0.665
+    },
+    {
+      "index": 3,
+      "start": 3.737,
+      "end": 5.806,
+      "duration": 2.069,
+      "cutScore": 0.569
+    },
+    {
+      "index": 4,
+      "start": 5.806,
+      "end": 9.376,
+      "duration": 3.57,
+      "cutScore": 0.441
+    },
+    {
+      "index": 5,
+      "start": 9.376,
+      "end": 10.811,
+      "duration": 1.435,
+      "cutScore": 0.589
+    },
+    {
+      "index": 6,
+      "start": 10.811,
+      "end": 13.213,
+      "duration": 2.402,
+      "cutScore": 0.81
+    },
+    {
+      "index": 7,
+      "start": 13.213,
+      "end": 14.748,
+      "duration": 1.535,
+      "cutScore": 0.351
+    },
+    {
+      "index": 8,
+      "start": 14.748,
+      "end": 15.349,
+      "duration": 0.601,
+      "cutScore": 0.792
+    },
+    {
+      "index": 9,
+      "start": 15.349,
+      "end": 17.718,
+      "duration": 2.369,
+      "cutScore": 0.498
+    },
+    {
+      "index": 10,
+      "start": 17.718,
+      "end": 19.453,
+      "duration": 1.735,
+      "cutScore": 0.935
+    },
+    {
+      "index": 11,
+      "start": 19.453,
+      "end": 22.122,
+      "duration": 2.669,
+      "cutScore": 0.819
+    },
+    {
+      "index": 12,
+      "start": 22.122,
+      "end": 23.29,
+      "duration": 1.168,
+      "cutScore": 0.851
+    },
+    {
+      "index": 13,
+      "start": 23.29,
+      "end": 25.125,
+      "duration": 1.835,
+      "cutScore": 0.829
+    },
+    {
+      "index": 14,
+      "start": 25.125,
+      "end": 26.193,
+      "duration": 1.068,
+      "cutScore": 0.376
+    },
+    {
+      "index": 15,
+      "start": 26.193,
+      "end": 27.261,
+      "duration": 1.068,
+      "cutScore": 0.328
+    },
+    {
+      "index": 16,
+      "start": 27.261,
+      "end": 27.327,
+      "duration": 0.066,
+      "cutScore": 0.379
+    },
+    {
+      "index": 17,
+      "start": 27.327,
+      "end": 29.263,
+      "duration": 1.936,
+      "cutScore": 1
+    },
+    {
+      "index": 18,
+      "start": 29.263,
+      "end": 34.067,
+      "duration": 4.804,
+      "cutScore": 0.491
+    },
+    {
+      "index": 19,
+      "start": 34.067,
+      "end": 37.571,
+      "duration": 3.504,
+      "cutScore": 0.445
+    },
+    {
+      "index": 20,
+      "start": 37.571,
+      "end": 40.841,
+      "duration": 3.27,
+      "cutScore": 0.431
+    },
+    {
+      "index": 21,
+      "start": 40.841,
+      "end": 44.745,
+      "duration": 3.904,
+      "cutScore": 0.302
+    },
+    {
+      "index": 22,
+      "start": 44.745,
+      "end": 46.747,
+      "duration": 2.002,
+      "cutScore": 0.477
+    },
+    {
+      "index": 23,
+      "start": 46.747,
+      "end": 49.917,
+      "duration": 3.17,
+      "cutScore": 0.64
+    },
+    {
+      "index": 24,
+      "start": 49.917,
+      "end": 54.855,
+      "duration": 4.938,
+      "cutScore": 0.682
+    },
+    {
+      "index": 25,
+      "start": 54.855,
+      "end": 56.99,
+      "duration": 2.135,
+      "cutScore": 0.449
+    },
+    {
+      "index": 26,
+      "start": 56.99,
+      "end": 59.793,
+      "duration": 2.803,
+      "cutScore": 0.558
+    },
+    {
+      "index": 27,
+      "start": 59.793,
+      "end": 62.863,
+      "duration": 3.07,
+      "cutScore": 0.653
+    },
+    {
+      "index": 28,
+      "start": 62.863,
+      "end": 68.669,
+      "duration": 5.806,
+      "cutScore": 0.538
+    },
+    {
+      "index": 29,
+      "start": 68.669,
+      "end": 70.103,
+      "duration": 1.434,
+      "cutScore": 0.531
+    },
+    {
+      "index": 30,
+      "start": 70.103,
+      "end": 74.274,
+      "duration": 4.171,
+      "cutScore": 0.569
+    },
+    {
+      "index": 31,
+      "start": 74.274,
+      "end": 78.278,
+      "duration": 4.004,
+      "cutScore": 0.366
+    },
+    {
+      "index": 32,
+      "start": 78.278,
+      "end": 79.513,
+      "duration": 1.235,
+      "cutScore": 0.516
+    },
+    {
+      "index": 33,
+      "start": 79.513,
+      "end": 81.982,
+      "duration": 2.469,
+      "cutScore": 0.481
+    },
+    {
+      "index": 34,
+      "start": 81.982,
+      "end": 83.25,
+      "duration": 1.268,
+      "cutScore": 0.388
+    },
+    {
+      "index": 35,
+      "start": 83.25,
+      "end": 84.751,
+      "duration": 1.501,
+      "cutScore": 0.487
+    },
+    {
+      "index": 36,
+      "start": 84.751,
+      "end": 85.852,
+      "duration": 1.101,
+      "cutScore": 0.489
+    },
+    {
+      "index": 37,
+      "start": 85.852,
+      "end": 87.054,
+      "duration": 1.202,
+      "cutScore": 0.484
+    },
+    {
+      "index": 38,
+      "start": 87.054,
+      "end": 88.622,
+      "duration": 1.568,
+      "cutScore": 0.405
+    },
+    {
+      "index": 39,
+      "start": 88.622,
+      "end": 93.16,
+      "duration": 4.538,
+      "cutScore": 0.72
+    },
+    {
+      "index": 40,
+      "start": 93.16,
+      "end": 94.361,
+      "duration": 1.201,
+      "cutScore": 0.555
+    },
+    {
+      "index": 41,
+      "start": 94.361,
+      "end": 95.195,
+      "duration": 0.834,
+      "cutScore": 0.527
+    },
+    {
+      "index": 42,
+      "start": 95.195,
+      "end": 97.731,
+      "duration": 2.536,
+      "cutScore": 0.415
+    },
+    {
+      "index": 43,
+      "start": 97.731,
+      "end": 99.866,
+      "duration": 2.135,
+      "cutScore": 0.702
+    },
+    {
+      "index": 44,
+      "start": 99.866,
+      "end": 102.002,
+      "duration": 2.136,
+      "cutScore": 0.903
+    },
+    {
+      "index": 45,
+      "start": 102.002,
+      "end": 104.838,
+      "duration": 2.836,
+      "cutScore": 0.568
+    },
+    {
+      "index": 46,
+      "start": 104.838,
+      "end": 105.005,
+      "duration": 0.167,
+      "cutScore": 0.448
+    }
+  ]
+}

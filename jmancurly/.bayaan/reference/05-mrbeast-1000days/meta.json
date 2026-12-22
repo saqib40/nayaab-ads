@@ -1,0 +1,20 @@
+{
+  "duration": 105,
+  "fps": 60,
+  "width": 1280,
+  "height": 720,
+  "videoCodec": "h264",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2",
+  "audioStreams": [
+    {
+      "index": 1,
+      "codec": "aac",
+      "sampleRate": 44100,
+      "channels": 2,
+      "channelLayout": "stereo"
+    }
+  ],
+  "name": "05-mrbeast-1000days",
+  "source": "05_mrbeast_1000days.mp4",
+  "crop": null
+}

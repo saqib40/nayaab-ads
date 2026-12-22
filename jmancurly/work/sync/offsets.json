@@ -1,0 +1,367 @@
+{
+  "master": "assets/jman's POV.mp4",
+  "master_duration_s": 4542.582,
+  "convention": "master_time_s = local_file_time_s + offset_s",
+  "tracks": {
+    "jman_irl": {
+      "audio": "work/audio/jman_irl.mp3",
+      "video": "assets/jman's IRL.mov",
+      "duration_s": 5460.308,
+      "env_offset_s": -912.86,
+      "env_z": 5.97,
+      "wf_offset_s": -915.169,
+      "wf_z": 8.44,
+      "recommended_offset_s": -915.169,
+      "drift_checks": [
+        {
+          "at_target_s": 1092.1,
+          "offset_s": -912.429,
+          "drift_s": 2.74,
+          "z": 3.29
+        },
+        {
+          "at_target_s": 2730.2,
+          "offset_s": -911.37,
+          "drift_s": 3.8,
+          "z": 3.88
+        },
+        {
+          "at_target_s": 4368.2,
+          "offset_s": -868.419,
+          "drift_s": 46.75,
+          "z": 4.05
+        }
+      ]
+    },
+    "arckzy_pt1": {
+      "audio": "work/audio/arckzy_pt1.mp3",
+      "video": "assets/arckzy footage pt1.mp4",
+      "duration_s": 811.916,
+      "env_offset_s": 568.66,
+      "env_z": 20.16,
+      "wf_offset_s": 568.681,
+      "wf_z": 13.48,
+      "recommended_offset_s": 568.681,
+      "drift_checks": [
+        {
+          "at_target_s": 162.4,
+          "offset_s": 568.65,
+          "drift_s": -0.03,
+          "z": 13.27
+        },
+        {
+          "at_target_s": 406.0,
+          "offset_s": 568.66,
+          "drift_s": -0.02,
+          "z": 8.06
+        },
+        {
+          "at_target_s": 649.5,
+          "offset_s": 568.68,
+          "drift_s": -0.0,
+          "z": 8.29
+        }
+      ]
+    },
+    "arckzy_pt2": {
+      "audio": "work/audio/arckzy_pt2.mp3",
+      "video": "assets/arckzy footage pt 2.mp4",
+      "duration_s": 1097.74,
+      "env_offset_s": 1475.74,
+      "env_z": 14.24,
+      "wf_offset_s": 1476.203,
+      "wf_z": 13.94,
+      "recommended_offset_s": 1476.203,
+      "drift_checks": [
+        {
+          "at_target_s": 219.5,
+          "offset_s": 1475.733,
+          "drift_s": -0.47,
+          "z": 4.06
+        },
+        {
+          "at_target_s": 548.9,
+          "offset_s": 1475.733,
+          "drift_s": -0.47,
+          "z": 11.11
+        },
+        {
+          "at_target_s": 878.2,
+          "offset_s": 1475.733,
+          "drift_s": -0.47,
+          "z": 6.69
+        }
+      ]
+    },
+    "arckzy_pt3": {
+      "audio": "work/audio/arckzy_pt3.mp3",
+      "video": "assets/arckzy footage pt 3.mp4",
+      "duration_s": 1471.948,
+      "env_offset_s": 2884.92,
+      "env_z": 6.15,
+      "wf_offset_s": 2885.36,
+      "wf_z": 27.65,
+      "recommended_offset_s": 2885.36,
+      "drift_checks": [
+        {
+          "at_target_s": 294.4,
+          "offset_s": 2884.93,
+          "drift_s": -0.43,
+          "z": 8.48
+        },
+        {
+          "at_target_s": 736.0,
+          "offset_s": 2915.84,
+          "drift_s": 30.48,
+          "z": 3.31
+        },
+        {
+          "at_target_s": 1177.6,
+          "offset_s": 2894.36,
+          "drift_s": 9.0,
+          "z": 3.48
+        }
+      ]
+    },
+    "elliot_t1": {
+      "audio": "work/audio/elliot_t1.mp3",
+      "video": "assets/backrooms elliot pov.mp4",
+      "duration_s": 3902.731,
+      "env_offset_s": 645.24,
+      "env_z": 21.84,
+      "wf_offset_s": 645.231,
+      "wf_z": 28.09,
+      "recommended_offset_s": 645.231,
+      "drift_checks": [
+        {
+          "at_target_s": 780.5,
+          "offset_s": 645.27,
+          "drift_s": 0.04,
+          "z": 3.03
+        },
+        {
+          "at_target_s": 1951.4,
+          "offset_s": 645.281,
+          "drift_s": 0.05,
+          "z": 5.73
+        },
+        {
+          "at_target_s": 3122.2,
+          "offset_s": 645.18,
+          "drift_s": -0.05,
+          "z": 13.49
+        }
+      ]
+    },
+    "elliot_t2": {
+      "audio": "work/audio/elliot_t2.mp3",
+      "video": "assets/backrooms elliot pov.mp4",
+      "duration_s": 3902.731,
+      "env_offset_s": 644.82,
+      "env_z": 16.66,
+      "wf_offset_s": 644.879,
+      "wf_z": 30.27,
+      "recommended_offset_s": 644.879,
+      "drift_checks": [
+        {
+          "at_target_s": 780.5,
+          "offset_s": 644.869,
+          "drift_s": -0.01,
+          "z": 7.21
+        },
+        {
+          "at_target_s": 1951.4,
+          "offset_s": 644.748,
+          "drift_s": -0.13,
+          "z": 6.28
+        },
+        {
+          "at_target_s": 3122.2,
+          "offset_s": 632.609,
+          "drift_s": -12.27,
+          "z": 4.71
+        }
+      ]
+    },
+    "elliot_t3": {
+      "audio": "work/audio/elliot_t3.mp3",
+      "video": "assets/backrooms elliot pov.mp4",
+      "duration_s": 3902.731,
+      "env_offset_s": 644.78,
+      "env_z": 16.8,
+      "wf_offset_s": 644.842,
+      "wf_z": 23.63,
+      "recommended_offset_s": 644.842,
+      "drift_checks": [
+        {
+          "at_target_s": 780.5,
+          "offset_s": 644.832,
+          "drift_s": -0.01,
+          "z": 7.19
+        },
+        {
+          "at_target_s": 1951.4,
+          "offset_s": 644.683,
+          "drift_s": -0.16,
+          "z": 6.24
+        },
+        {
+          "at_target_s": 3122.2,
+          "offset_s": 632.573,
+          "drift_s": -12.27,
+          "z": 4.77
+        }
+      ]
+    },
+    "majora_mic": {
+      "audio": "work/audio/majora_mic.mp3",
+      "video": "assets/majora pov jman clark.mp4",
+      "duration_s": 3695.606,
+      "env_offset_s": 858.5,
+      "env_z": 21.0,
+      "wf_offset_s": 858.648,
+      "wf_z": 116.94,
+      "recommended_offset_s": 858.648,
+      "drift_checks": [
+        {
+          "at_target_s": 739.1,
+          "offset_s": 895.988,
+          "drift_s": 37.34,
+          "z": 3.1
+        },
+        {
+          "at_target_s": 1847.8,
+          "offset_s": 858.488,
+          "drift_s": -0.16,
+          "z": 10.59
+        },
+        {
+          "at_target_s": 2956.5,
+          "offset_s": 858.448,
+          "drift_s": -0.2,
+          "z": 6.27
+        }
+      ]
+    },
+    "majora_game": {
+      "audio": "work/audio/majora_game.mp3",
+      "video": "assets/majora pov jman clark.mp4",
+      "duration_s": 3695.606,
+      "env_offset_s": 858.82,
+      "env_z": 13.12,
+      "wf_offset_s": 858.817,
+      "wf_z": 41.85,
+      "recommended_offset_s": 858.817,
+      "drift_checks": [
+        {
+          "at_target_s": 739.1,
+          "offset_s": 873.717,
+          "drift_s": 14.9,
+          "z": 4.62
+        },
+        {
+          "at_target_s": 1847.8,
+          "offset_s": 858.786,
+          "drift_s": -0.03,
+          "z": 6.36
+        },
+        {
+          "at_target_s": 2956.5,
+          "offset_s": 837.716,
+          "drift_s": -21.1,
+          "z": 3.55
+        }
+      ]
+    },
+    "majora_dc": {
+      "audio": "work/audio/majora_discord.mp3",
+      "video": "assets/majora pov jman clark.mp4",
+      "duration_s": 3695.606,
+      "env_offset_s": 858.44,
+      "env_z": 20.75,
+      "wf_offset_s": 858.59,
+      "wf_z": 99.7,
+      "recommended_offset_s": 858.59,
+      "drift_checks": [
+        {
+          "at_target_s": 739.1,
+          "offset_s": 895.939,
+          "drift_s": 37.35,
+          "z": 2.96
+        },
+        {
+          "at_target_s": 1847.8,
+          "offset_s": 858.429,
+          "drift_s": -0.16,
+          "z": 10.7
+        },
+        {
+          "at_target_s": 2956.5,
+          "offset_s": 858.41,
+          "drift_s": -0.18,
+          "z": 6.34
+        }
+      ]
+    },
+    "maxo_desk": {
+      "audio": "work/audio/maxo_desk.mp3",
+      "video": "assets/maxo pov backrooms for jman.mkv",
+      "duration_s": 3965.175,
+      "env_offset_s": 569.06,
+      "env_z": 19.05,
+      "wf_offset_s": 569.096,
+      "wf_z": 66.44,
+      "recommended_offset_s": 569.096,
+      "drift_checks": [
+        {
+          "at_target_s": 793.0,
+          "offset_s": 569.036,
+          "drift_s": -0.06,
+          "z": 9.91
+        },
+        {
+          "at_target_s": 1982.6,
+          "offset_s": 569.076,
+          "drift_s": -0.02,
+          "z": 13.72
+        },
+        {
+          "at_target_s": 3172.1,
+          "offset_s": 569.116,
+          "drift_s": 0.02,
+          "z": 7.16
+        }
+      ]
+    },
+    "maxo_mic": {
+      "audio": "work/audio/maxo_mic.mp3",
+      "video": "assets/maxo pov backrooms for jman.mkv",
+      "duration_s": 3965.175,
+      "env_offset_s": 569.26,
+      "env_z": 16.64,
+      "wf_offset_s": 569.213,
+      "wf_z": 13.3,
+      "recommended_offset_s": 569.213,
+      "drift_checks": [
+        {
+          "at_target_s": 793.0,
+          "offset_s": 569.234,
+          "drift_s": 0.02,
+          "z": 7.92
+        },
+        {
+          "at_target_s": 1982.6,
+          "offset_s": 569.273,
+          "drift_s": 0.06,
+          "z": 6.03
+        },
+        {
+          "at_target_s": 3172.1,
+          "offset_s": 598.284,
+          "drift_s": 29.07,
+          "z": 5.35
+        }
+      ]
+    }
+  }
+}
