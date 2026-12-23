@@ -31,10 +31,11 @@ Open any MP4 link and use **Download raw file** on GitHub to watch locally (GitH
 
 See [showcase/README.md](showcase/README.md) for composition IDs, render commands, and notes on each export.
 
-## Built with Bayaan
+## Bayaan
 
-The workflow behind these projects inspired [Bayaan](https://github.com/saqib40/bayaan), an open-source CLI and
-coding-agent skills toolkit for analyzing reference videos and iterating on Remotion compositions.
+The earlier projects in this repo inspired [Bayaan](https://github.com/saqib40/bayaan) — an open-source CLI and
+coding-agent skills toolkit for analyzing reference videos and iterating on Remotion compositions — and later
+projects here (such as `seedhemaut-1`, `aluva`, `jmancurly`, and `instasupply`) were built directly with Bayaan.
 
 ## Rights
 
