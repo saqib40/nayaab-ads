@@ -1,6 +1,6 @@
 # Video showcase
 
-Updated full-length exports of the flagship compositions across all 15 self-contained projects (16 showcase videos). Open a video link, then use **Download raw file** to save and watch the MP4 locally; GitHub does not provide an inline player for these committed files. Cutdowns, alternate aspect ratios, and individual scene compositions are not duplicated here.
+Updated full-length exports of the flagship compositions across all 17 projects (18 showcase videos). Open a video link, then use **Download raw file** to save and watch the MP4 locally; GitHub does not provide an inline player for these committed files. Cutdowns, alternate aspect ratios, and individual scene compositions are not duplicated here.
 
 Some films contain rapid cuts or flashing imagery, particularly the Viceland-inspired film.
 
@@ -13,6 +13,8 @@ Some films contain rapid cuts or flashing imagery, particularly the Viceland-ins
 | [Cafe Droste loop](../chayoos-2/remotion-recreation/) | [Watch MP4](videos/cafe-droste.mp4) | `ChaayosDroste` | 13.60 s | 1080 x 716 / 30 |
 | [Doraemon: Ginny](../doraemon-ad/) | [Watch MP4](videos/doraemon-ad.mp4) | `DoraemonAd` | 23.33 s | 1280 x 720 / 24 |
 | [Doraemon: Ankit](../doraemon-ad-2/) | [Watch MP4](videos/doraemon-ad-2.mp4) | `DoraemonAd` | 23.33 s | 1280 x 720 / 24 |
+| [InstaSupply vertical reel](../instasupply/video/) | [Watch MP4](videos/instasupply-ad.mp4) | `Video` | 31.03 s | 1080 x 1920 / 30 |
+| [Backrooms vs. Captain Clark intro](../jmancurly/intro-video/) | [Watch MP4](videos/jmancurly-backrooms.mp4) | `BackroomsIntro` | 60.00 s | 1920 x 1080 / 60 |
 | [Joona product launch](../joona-ad/) | [Watch MP4](videos/joona-product-launch.mp4) | `Main60` | 60.00 s | 1920 x 1080 / 30 |
 | [Kerala brand film](../kerala/) | [Watch MP4](videos/kerala-brand-film.mp4) | `KeralaBrand` | 30.13 s | 1920 x 1080 / 30 |
 | [Nayaab type and particles](../nayaab-ad-1/) | [Watch MP4](videos/nayaab-type-particles.mp4) | `NayaabAd` | 56.00 s | 1920 x 1080 / 60 |
@@ -25,14 +27,14 @@ Some films contain rapid cuts or flashing imagery, particularly the Viceland-ins
 
 Exports use H.264, CRF 22, 4:2:0 (`yuv420p`), and AAC audio at the compositions' original dimensions and frame rates.
 MP4 container durations can be slightly longer than the video timeline because of audio encoding.
-All sixteen exports together are about 181 MiB; no individual file exceeds GitHub's 100 MiB limit.
+All eighteen exports together are about 218 MiB; no individual file exceeds GitHub's 100 MiB limit.
 
 Project notes:
 
 - **Joona** (`joona-ad/`): captures the author's local creative revision; some source and media edits remain uncommitted, so the linked public source does not yet reproduce that export exactly.
 - **Viceland-inspired** (`2-viceland-inspired/`): also includes a vertical `VicelandNayaab-9x16` (1080 x 1920 / 24) composition in `src/Root.tsx`.
 - **Seedhe Maut / Bayaan** (`seedhemaut-1/edit/`): hosts both the vertical Seedhe Maut director's cut (`DirectorsCut`) and the 16:9 Bayaan launch spot (`BayaanAdV2`).
-- **Source-only projects**: [`instasupply/video/`](../instasupply/video/) (`Video`, 31.03 s, 1080 x 1920 / 30) and [`jmancurly/intro-video/`](../jmancurly/intro-video/) (`BackroomsIntro`, 60.00 s, 1920 x 1080 / 60) keep their supplied/audition footage local (`.gitignore`d) and therefore do not have committed MP4s here.
+- **InstaSupply & JmanCurly** (`instasupply/video/`, `jmancurly/intro-video/`): raw supplied/audition footage is `.gitignore`d and kept local, so re-rendering from source requires restoring the local media directories first.
 
 ## Render again
 

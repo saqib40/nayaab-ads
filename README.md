@@ -4,7 +4,7 @@ Remotion video projects exploring kinetic typography, particle systems, product 
 
 ## Showcase
 
-The [video showcase](showcase/README.md) holds updated full-length MP4 exports for **15 Remotion projects** (**16 flagship compositions**), along with composition IDs, render settings, and instructions to re-render locally.
+The [video showcase](showcase/README.md) holds updated full-length MP4 exports for all **17 Remotion projects** (**18 flagship compositions**), along with composition IDs, render settings, and instructions to re-render locally.
 
 Open any MP4 link and use **Download raw file** on GitHub to watch locally (GitHub does not play committed MP4s inline).
 
@@ -17,6 +17,8 @@ Open any MP4 link and use **Download raw file** on GitHub to watch locally (GitH
 | Cafe Droste loop | [`chayoos-2/remotion-recreation/`](chayoos-2/remotion-recreation/) | [Watch MP4](showcase/videos/cafe-droste.mp4) | 13.60 s | 1080 x 716 / 30 |
 | Doraemon: Ginny | [`doraemon-ad/`](doraemon-ad/) | [Watch MP4](showcase/videos/doraemon-ad.mp4) | 23.33 s | 1280 x 720 / 24 |
 | Doraemon: Ankit | [`doraemon-ad-2/`](doraemon-ad-2/) | [Watch MP4](showcase/videos/doraemon-ad-2.mp4) | 23.33 s | 1280 x 720 / 24 |
+| InstaSupply vertical reel | [`instasupply/video/`](instasupply/video/) | [Watch MP4](showcase/videos/instasupply-ad.mp4) | 31.03 s | 1080 x 1920 / 30 |
+| Backrooms vs. Captain Clark intro | [`jmancurly/intro-video/`](jmancurly/intro-video/) | [Watch MP4](showcase/videos/jmancurly-backrooms.mp4) | 60.00 s | 1920 x 1080 / 60 |
 | Joona product launch | [`joona-ad/`](joona-ad/) | [Watch MP4](showcase/videos/joona-product-launch.mp4) | 60.00 s | 1920 x 1080 / 30 |
 | Kerala brand film | [`kerala/`](kerala/) | [Watch MP4](showcase/videos/kerala-brand-film.mp4) | 30.13 s | 1920 x 1080 / 30 |
 | Nayaab type and particles | [`nayaab-ad-1/`](nayaab-ad-1/) | [Watch MP4](showcase/videos/nayaab-type-particles.mp4) | 56.00 s | 1920 x 1080 / 60 |
@@ -26,15 +28,6 @@ Open any MP4 link and use **Download raw file** on GitHub to watch locally (GitH
 | Bayaan 16:9 launch ad | [`seedhemaut-1/edit/`](seedhemaut-1/edit/) | [Watch MP4](showcase/videos/bayaan-launch-ad.mp4) | 35.00 s | 1920 x 1080 / 30 |
 | Nayaab Bangalore POV ad | [`that ad/remotion-ad/`](that%20ad/remotion-ad/) | [Watch MP4](showcase/videos/nayaab-bangalore-pov.mp4) | 61.63 s | 1920 x 1080 / 24 |
 | Yashraj-inspired Nayaab ad | [`yashraj-inspired-1/nayaab-ad-remotion/`](yashraj-inspired-1/nayaab-ad-remotion/) | [Watch MP4](showcase/videos/yashraj-inspired.mp4) | 34.00 s | 1920 x 1080 / 24 |
-
-### Source-only projects (raw footage kept local)
-
-These additional Remotion projects commit their compositions, Bayaan analysis JSONs, and sync pipelines, while keeping supplied/audition footage local (`.gitignore`d):
-
-| Project | Source | Composition | Duration | Size / fps |
-|---|---|---|---|---|
-| InstaSupply vertical reel | [`instasupply/video/`](instasupply/video/) | `Video` | 31.03 s | 1080 x 1920 / 30 |
-| Backrooms vs. Captain Clark intro | [`jmancurly/intro-video/`](jmancurly/intro-video/) | `BackroomsIntro` | 60.00 s | 1920 x 1080 / 60 |
 
 See [showcase/README.md](showcase/README.md) for composition IDs, render commands, and notes on each export.
 
