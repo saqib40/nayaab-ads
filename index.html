@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nayaab Ads — Remotion Video Showcase</title>
+    <meta
+      name="description"
+      content="Watch all 18 full-length Remotion video renders from saqib40/nayaab-ads inline."
+    />
+    <style>
+      :root {
+        --bg: #0b0b0e;
+        --surface: #131318;
+        --surface-2: #1b1b22;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.2);
+        --text: #f3f3f6;
+        --muted: #9898a6;
+        --accent: #f97316;
+        --accent-soft: rgba(249, 115, 22, 0.14);
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .brand p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .header-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .pill-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 0.85rem;
+        color: var(--text);
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .pill-link:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-2);
+      }
+
+      /* Theater stage */
+      .theater {
+        margin-top: 24px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .stage-video-wrap {
+        position: relative;
+        background: #050507;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 260px;
+      }
+
+      .stage-video-wrap video {
+        display: block;
+        width: 100%;
+        max-height: 74vh;
+        background: #000;
+        object-fit: contain;
+      }
+
+      .stage-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 20px;
+        padding: 16px 20px;
+        border-top: 1px solid var(--border);
+      }
+
+      .stage-meta h2 {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .stage-sub {
+        margin-top: 5px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        font-size: 0.76rem;
+        color: var(--text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .tag.bayaan {
+        background: var(--accent-soft);
+        border-color: rgba(249, 115, 22, 0.35);
+        color: #fdba74;
+      }
+
+      .stage-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn {
+        appearance: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 0.84rem;
+        font-weight: 500;
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .btn:hover {
+        border-color: var(--border-strong);
+        background: #23232c;
+      }
+
+      /* Filter bar */
+      .toolbar {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        appearance: none;
+        cursor: pointer;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 500;
+        transition:
+          color 0.15s ease,
+          background 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .filter-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .filter-btn.active {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+      }
+
+      .count-note {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      /* Grid */
+      .grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-strong);
+      }
+
+      .card.active {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      .thumb {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #08080b;
+        overflow: hidden;
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .thumb.portrait img {
+        object-fit: contain;
+        background: #0b0b0f;
+      }
+
+      .play-badge {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(0, 0, 0, 0.22);
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+
+      .card:hover .play-badge,
+      .card.active .play-badge {
+        opacity: 1;
+      }
+
+      .play-circle {
+        width: 46px;
+        height: 46px;
+        border-radius: 999px;
+        background: rgba(11, 11, 14, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 16px;
+        padding-left: 2px;
+      }
+
+      .dur-badge {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.78);
+        color: #fff;
+        font-size: 0.75rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .card-body {
+        padding: 13px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .card-title {
+        font-weight: 600;
+        font-size: 0.96rem;
+        letter-spacing: -0.01em;
+      }
+
+      .card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      footer {
+        margin-top: 44px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.6;
+      }
+
+      footer a {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <h1>Nayaab Ads — Video Showcase</h1>
+          <p>
+            18 full-length Remotion renders across 17 projects. Earlier work
+            inspired Bayaan; later pieces were built directly with it.
+          </p>
+        </div>
+        <div class="header-links">
+          <a
+            class="pill-link"
+            href="https://github.com/saqib40/nayaab-ads"
+            target="_blank"
+            rel="noopener"
+            >GitHub Repo ↗</a
+          >
+          <a
+            class="pill-link"
+            href="https://github.com/saqib40/bayaan"
+            target="_blank"
+            rel="noopener"
+            >Bayaan Toolkit ↗</a
+          >
+        </div>
+      </header>
+
+      <section class="theater" id="theater" aria-label="Video player">
+        <div class="stage-video-wrap">
+          <video id="player" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="stage-bar">
+          <div class="stage-meta">
+            <h2 id="stage-title"></h2>
+            <div class="stage-sub" id="stage-sub"></div>
+          </div>
+          <div class="stage-actions">
+            <button class="btn" id="prev-btn" type="button">← Prev</button>
+            <button class="btn" id="next-btn" type="button">Next →</button>
+            <a
+              class="btn"
+              id="src-link"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Source ↗</a
+            >
+            <a class="btn" id="dl-link" href="#" download>Download MP4</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="filters" id="filters" role="tablist" aria-label="Filter videos">
+          <button class="filter-btn active" data-filter="all" type="button">
+            All (18)
+          </button>
+          <button class="filter-btn" data-filter="bayaan" type="button">
+            Built with Bayaan
+          </button>
+          <button class="filter-btn" data-filter="nayaab" type="button">
+            Nayaab
+          </button>
+          <button class="filter-btn" data-filter="brand" type="button">
+            Brand &amp; Editorial
+          </button>
+          <button class="filter-btn" data-filter="vertical" type="button">
+            Vertical 9:16
+          </button>
+        </div>
+        <div class="count-note" id="count-note">
+          Tip: use ← / → keys to step through films
+        </div>
+      </div>
+
+      <main class="grid" id="grid"></main>
+
+      <footer>
+        Source compositions and render commands live in
+        <a href="https://github.com/saqib40/nayaab-ads">saqib40/nayaab-ads</a>.
+        Some films contain rapid cuts or flashing imagery, particularly the
+        Viceland-inspired film. Project media may include third-party footage,
+        brands, fonts, and music; rights remain with their respective owners.
+      </footer>
+    </div>
+
+    <script>
+      const REPO_TREE = "https://github.com/saqib40/nayaab-ads/tree/main/";
+
+      const VIDEOS = [
+        {
+          id: "viceland-inspired",
+          title: "Viceland-inspired Nayaab ad",
+          comp: "VicelandNayaab-16x9",
+          duration: "1:06",
+          spec: "1920 × 1080 · 24 fps",
+          source: "2-viceland-inspired/",
+          tags: ["nayaab"],
+          portrait: false,
+        },
+        {
+          id: "aluva-explainer",
+          title: "Aluva Vox-style explainer",
+          comp: "AluvaDemo",
+          duration: "2:02",
+          spec: "1920 × 1080 · 30 fps",
+          source: "aluva/aluva-ad/",
+          tags: ["bayaan", "brand"],
+          portrait: false,
+        },
+        {
+          id: "bayaan-launch-ad",
+          title: "Bayaan 16:9 launch ad",
+          comp: "BayaanAdV2",
+          duration: "0:35",
+          spec: "1920 × 1080 · 30 fps",
+          source: "seedhemaut-1/edit/",
+          tags: ["bayaan", "brand"],
+          portrait: false,
+        },
+        {
+          id: "instasupply-ad",
+          title: "InstaSupply vertical reel",
+          comp: "Video",
+          duration: "0:31",
+          spec: "1080 × 1920 · 30 fps",
+          source: "instasupply/video/",
+          tags: ["bayaan", "brand", "vertical"],
+          portrait: true,
+        },
+        {
+          id: "jmancurly-backrooms",
+          title: "Backrooms vs. Captain Clark intro",
+          comp: "BackroomsIntro",
+          duration: "1:00",
+          spec: "1920 × 1080 · 60 fps",
+          source: "jmancurly/intro-video/",
+          tags: ["bayaan", "brand"],
+          portrait: false,
+        },
+        {
+          id: "seedhemaut-edit",
+          title: "Seedhe Maut director's cut",
+          comp: "DirectorsCut",
+          duration: "0:33",
+          spec: "720 × 1280 · 30 fps",
+          source: "seedhemaut-1/edit/",
+          tags: ["bayaan", "vertical"],
+          portrait: true,
+        },
+        {
+          id: "nayaab-bangalore-pov",
+          title: "Nayaab Bangalore POV ad",
+          comp: "NayaabBangaloreAd",
+          duration: "1:02",
+          spec: "1920 × 1080 · 24 fps",
+          source: "that%20ad/remotion-ad/",
+          tags: ["nayaab"],
+          portrait: false,
+        },
+        {
+          id: "yashraj-inspired",
+          title: "Yashraj-inspired Nayaab ad",
+          comp: "NayaabAd",
+          duration: "0:34",
+          spec: "1920 × 1080 · 24 fps",
+          source: "yashraj-inspired-1/nayaab-ad-remotion/",
+          tags: ["nayaab"],
+          portrait: false,
+        },
+        {
+          id: "bruness-inspired",
+          title: "Bruness-inspired typography",
+          comp: "Main",
+          duration: "0:24",
+          spec: "1920 × 1080 · 30 fps",
+          source: "1-bruness-inspired-ad/",
+          tags: ["nayaab", "brand"],
+          portrait: false,
+        },
+        {
+          id: "nayaab-brand-launch",
+          title: "Nayaab brand launch",
+          comp: "NayaabBrandLaunch",
+          duration: "1:00",
+          spec: "1920 × 1080 · 60 fps",
+          source: "nayaab-ad-2/",
+          tags: ["nayaab"],
+          portrait: false,
+        },
+        {
+          id: "nayaab-type-particles",
+          title: "Nayaab type and particles",
+          comp: "NayaabAd",
+          duration: "0:56",
+          spec: "1920 × 1080 · 60 fps",
+          source: "nayaab-ad-1/",
+          tags: ["nayaab"],
+          portrait: false,
+        },
+        {
+          id: "nayaab-parisian-love",
+          title: "Nayaab Parisian Love spot",
+          comp: "NayaabAd-16x9",
+          duration: "0:52",
+          spec: "1920 × 1080 · 30 fps",
+          source: "nayaab-ad-3/",
+          tags: ["nayaab"],
+          portrait: false,
+        },
+        {
+          id: "joona-product-launch",
+          title: "Joona product launch",
+          comp: "Main60",
+          duration: "1:00",
+          spec: "1920 × 1080 · 30 fps",
+          source: "joona-ad/",
+          tags: ["brand"],
+          portrait: false,
+        },
+        {
+          id: "kerala-brand-film",
+          title: "Kerala brand film",
+          comp: "KeralaBrand",
+          duration: "0:30",
+          spec: "1920 × 1080 · 30 fps",
+          source: "kerala/",
+          tags: ["brand"],
+          portrait: false,
+        },
+        {
+          id: "cafe-droste",
+          title: "Cafe Droste loop",
+          comp: "ChaayosDroste",
+          duration: "0:14",
+          spec: "1080 × 716 · 30 fps",
+          source: "chayoos-2/remotion-recreation/",
+          tags: ["brand"],
+          portrait: false,
+        },
+        {
+          id: "cafe-let-it-rip",
+          title: "Cafe montage",
+          comp: "Main",
+          duration: "0:15",
+          spec: "1080 × 1920 · 30 fps",
+          source: "chayoos/remotion-video/",
+          tags: ["brand", "vertical"],
+          portrait: true,
+        },
+        {
+          id: "doraemon-ad",
+          title: "Doraemon: Ginny",
+          comp: "DoraemonAd",
+          duration: "0:23",
+          spec: "1280 × 720 · 24 fps",
+          source: "doraemon-ad/",
+          tags: ["brand"],
+          portrait: false,
+        },
+        {
+          id: "doraemon-ad-2",
+          title: "Doraemon: Ankit",
+          comp: "DoraemonAd",
+          duration: "0:23",
+          spec: "1280 × 720 · 24 fps",
+          source: "doraemon-ad-2/",
+          tags: ["brand"],
+          portrait: false,
+        },
+      ];
+
+      const player = document.getElementById("player");
+      const stageTitle = document.getElementById("stage-title");
+      const stageSub = document.getElementById("stage-sub");
+      const srcLink = document.getElementById("src-link");
+      const dlLink = document.getElementById("dl-link");
+      const grid = document.getElementById("grid");
+      const filtersEl = document.getElementById("filters");
+      const theaterEl = document.getElementById("theater");
+
+      let currentFilter = "all";
+      let currentId = VIDEOS[0].id;
+
+      function filteredList() {
+        if (currentFilter === "all") return VIDEOS;
+        return VIDEOS.filter((v) => v.tags.includes(currentFilter));
+      }
+
+      function selectVideo(id, { autoplay = false, scroll = false } = {}) {
+        const video = VIDEOS.find((v) => v.id === id) || VIDEOS[0];
+        currentId = video.id;
+
+        const mp4 = `showcase/videos/${video.id}.mp4`;
+        const poster = `showcase/thumbs/${video.id}.jpg`;
+
+        player.pause();
+        player.poster = poster;
+        player.src = mp4;
+        player.load();
+
+        if (autoplay) {
+          player.play().catch(() => {});
+        }
+
+        stageTitle.textContent = video.title;
+        stageSub.innerHTML = "";
+
+        const compTag = document.createElement("span");
+        compTag.className = "tag";
+        compTag.textContent = video.comp;
+        stageSub.appendChild(compTag);
+
+        if (video.tags.includes("bayaan")) {
+          const bTag = document.createElement("span");
+          bTag.className = "tag bayaan";
+          bTag.textContent = "Built with Bayaan";
+          stageSub.appendChild(bTag);
+        }
+
+        const specSpan = document.createElement("span");
+        specSpan.textContent = `${video.duration} · ${video.spec}`;
+        stageSub.appendChild(specSpan);
+
+        srcLink.href = REPO_TREE + video.source;
+        dlLink.href = mp4;
+        dlLink.download = `${video.id}.mp4`;
+
+        if (location.hash.slice(1) !== video.id) {
+          history.replaceState(null, "", `#${video.id}`);
+        }
+
+        document.querySelectorAll(".card").forEach((el) => {
+          el.classList.toggle("active", el.dataset.id === video.id);
+        });
+
+        if (scroll) {
+          theaterEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function renderGrid() {
+        const list = filteredList();
+        grid.innerHTML = "";
+
+        list.forEach((v) => {
+          const card = document.createElement("article");
+          card.className = `card${v.id === currentId ? " active" : ""}`;
+          card.dataset.id = v.id;
+          card.tabIndex = 0;
+
+          card.innerHTML = `
+            <div class="thumb${v.portrait ? " portrait" : ""}">
+              <img src="showcase/thumbs/${v.id}.jpg" alt="${v.title}" loading="lazy" />
+              <div class="play-badge"><div class="play-circle">▶</div></div>
+              <span class="dur-badge">${v.duration}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${v.title}</div>
+              <div class="card-meta">
+                <span class="tag">${v.comp}</span>
+                ${
+                  v.tags.includes("bayaan")
+                    ? '<span class="tag bayaan">Bayaan</span>'
+                    : ""
+                }
+                <span>${v.spec}</span>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener("click", () => {
+            selectVideo(v.id, { autoplay: true, scroll: true });
+          });
+
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectVideo(v.id, { autoplay: true, scroll: true });
+            }
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      function step(delta) {
+        const list = filteredList();
+        const idx = list.findIndex((v) => v.id === currentId);
+        const nextIdx =
+          idx === -1
+            ? 0
+            : (idx + delta + list.length) % list.length;
+        selectVideo(list[nextIdx].id, { autoplay: true });
+      }
+
+      document.getElementById("prev-btn").addEventListener("click", () => step(-1));
+      document.getElementById("next-btn").addEventListener("click", () => step(1));
+
+      filtersEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        currentFilter = btn.dataset.filter;
+        filtersEl
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.toggle("active", b === btn));
+        renderGrid();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "VIDEO") return;
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+      });
+
+      window.addEventListener("hashchange", () => {
+        const target = location.hash.slice(1);
+        if (target && VIDEOS.some((v) => v.id === target)) {
+          selectVideo(target, { autoplay: false });
+        }
+      });
+
+      const initialHash = location.hash.slice(1);
+      const startId = VIDEOS.some((v) => v.id === initialHash)
+        ? initialHash
+        : VIDEOS[0].id;
+
+      renderGrid();
+      selectVideo(startId, { autoplay: false });
+    </script>
+  </body>
+</html>
