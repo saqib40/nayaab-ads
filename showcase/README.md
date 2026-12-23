@@ -1,29 +1,32 @@
 # Video showcase
 
-Updated full-length exports of the flagship compositions across all 17 projects (18 showcase videos). Open a video link, then use **Download raw file** to save and watch the MP4 locally; GitHub does not provide an inline player for these committed files. Cutdowns, alternate aspect ratios, and individual scene compositions are not duplicated here.
+Updated full-length exports of the flagship compositions across all 17 projects (18 showcase videos). Watch any
+video directly in the browser on the [live GitHub Pages gallery](https://saqib40.github.io/nayaab-ads/), or open
+a committed MP4 link and use **Download raw file** to save it locally. Cutdowns, alternate aspect ratios, and
+individual scene compositions are not duplicated here.
 
 Some films contain rapid cuts or flashing imagery, particularly the Viceland-inspired film.
 
-| Project | Full video | Composition | Timeline | Size / fps |
+| Project | Watch / Download | Composition | Timeline | Size / fps |
 |---|---|---|---|---|
-| [Bruness-inspired typography](../1-bruness-inspired-ad/) | [Watch MP4](videos/bruness-inspired.mp4) | `Main` | 24.20 s | 1920 x 1080 / 30 |
-| [Viceland-inspired Nayaab ad](../2-viceland-inspired/) | [Watch MP4](videos/viceland-inspired.mp4) | `VicelandNayaab-16x9` | 66.00 s | 1920 x 1080 / 24 |
-| [Aluva Vox-style explainer](../aluva/aluva-ad/) | [Watch MP4](videos/aluva-explainer.mp4) | `AluvaDemo` | 122.20 s | 1920 x 1080 / 30 |
-| [Cafe montage](../chayoos/remotion-video/) | [Watch MP4](videos/cafe-let-it-rip.mp4) | `Main` | 15.20 s | 1080 x 1920 / 30 |
-| [Cafe Droste loop](../chayoos-2/remotion-recreation/) | [Watch MP4](videos/cafe-droste.mp4) | `ChaayosDroste` | 13.60 s | 1080 x 716 / 30 |
-| [Doraemon: Ginny](../doraemon-ad/) | [Watch MP4](videos/doraemon-ad.mp4) | `DoraemonAd` | 23.33 s | 1280 x 720 / 24 |
-| [Doraemon: Ankit](../doraemon-ad-2/) | [Watch MP4](videos/doraemon-ad-2.mp4) | `DoraemonAd` | 23.33 s | 1280 x 720 / 24 |
-| [InstaSupply vertical reel](../instasupply/video/) | [Watch MP4](videos/instasupply-ad.mp4) | `Video` | 31.03 s | 1080 x 1920 / 30 |
-| [Backrooms vs. Captain Clark intro](../jmancurly/intro-video/) | [Watch MP4](videos/jmancurly-backrooms.mp4) | `BackroomsIntro` | 60.00 s | 1920 x 1080 / 60 |
-| [Joona product launch](../joona-ad/) | [Watch MP4](videos/joona-product-launch.mp4) | `Main60` | 60.00 s | 1920 x 1080 / 30 |
-| [Kerala brand film](../kerala/) | [Watch MP4](videos/kerala-brand-film.mp4) | `KeralaBrand` | 30.13 s | 1920 x 1080 / 30 |
-| [Nayaab type and particles](../nayaab-ad-1/) | [Watch MP4](videos/nayaab-type-particles.mp4) | `NayaabAd` | 56.00 s | 1920 x 1080 / 60 |
-| [Nayaab brand launch](../nayaab-ad-2/) | [Watch MP4](videos/nayaab-brand-launch.mp4) | `NayaabBrandLaunch` | 60.07 s | 1920 x 1080 / 60 |
-| [Nayaab Parisian Love spot](../nayaab-ad-3/) | [Watch MP4](videos/nayaab-parisian-love.mp4) | `NayaabAd-16x9` | 52.00 s | 1920 x 1080 / 30 |
-| [Seedhe Maut director's cut](../seedhemaut-1/edit/) | [Watch MP4](videos/seedhemaut-edit.mp4) | `DirectorsCut` | 33.43 s | 720 x 1280 / 30 |
-| [Bayaan 16:9 launch ad](../seedhemaut-1/edit/) | [Watch MP4](videos/bayaan-launch-ad.mp4) | `BayaanAdV2` | 35.00 s | 1920 x 1080 / 30 |
-| [Nayaab Bangalore POV ad](../that%20ad/remotion-ad/) | [Watch MP4](videos/nayaab-bangalore-pov.mp4) | `NayaabBangaloreAd` | 61.63 s | 1920 x 1080 / 24 |
-| [Yashraj-inspired Nayaab ad](../yashraj-inspired-1/nayaab-ad-remotion/) | [Watch MP4](videos/yashraj-inspired.mp4) | `NayaabAd` | 34.00 s | 1920 x 1080 / 24 |
+| [Bruness-inspired typography](../1-bruness-inspired-ad/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#bruness-inspired) · [MP4](videos/bruness-inspired.mp4) | `Main` | 24.20 s | 1920 x 1080 / 30 |
+| [Viceland-inspired Nayaab ad](../2-viceland-inspired/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#viceland-inspired) · [MP4](videos/viceland-inspired.mp4) | `VicelandNayaab-16x9` | 66.00 s | 1920 x 1080 / 24 |
+| [Aluva Vox-style explainer](../aluva/aluva-ad/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#aluva-explainer) · [MP4](videos/aluva-explainer.mp4) | `AluvaDemo` | 122.20 s | 1920 x 1080 / 30 |
+| [Cafe montage](../chayoos/remotion-video/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#cafe-let-it-rip) · [MP4](videos/cafe-let-it-rip.mp4) | `Main` | 15.20 s | 1080 x 1920 / 30 |
+| [Cafe Droste loop](../chayoos-2/remotion-recreation/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#cafe-droste) · [MP4](videos/cafe-droste.mp4) | `ChaayosDroste` | 13.60 s | 1080 x 716 / 30 |
+| [Doraemon: Ginny](../doraemon-ad/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#doraemon-ad) · [MP4](videos/doraemon-ad.mp4) | `DoraemonAd` | 23.33 s | 1280 x 720 / 24 |
+| [Doraemon: Ankit](../doraemon-ad-2/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#doraemon-ad-2) · [MP4](videos/doraemon-ad-2.mp4) | `DoraemonAd` | 23.33 s | 1280 x 720 / 24 |
+| [InstaSupply vertical reel](../instasupply/video/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#instasupply-ad) · [MP4](videos/instasupply-ad.mp4) | `Video` | 31.03 s | 1080 x 1920 / 30 |
+| [Backrooms vs. Captain Clark intro](../jmancurly/intro-video/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#jmancurly-backrooms) · [MP4](videos/jmancurly-backrooms.mp4) | `BackroomsIntro` | 60.00 s | 1920 x 1080 / 60 |
+| [Joona product launch](../joona-ad/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#joona-product-launch) · [MP4](videos/joona-product-launch.mp4) | `Main60` | 60.00 s | 1920 x 1080 / 30 |
+| [Kerala brand film](../kerala/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#kerala-brand-film) · [MP4](videos/kerala-brand-film.mp4) | `KeralaBrand` | 30.13 s | 1920 x 1080 / 30 |
+| [Nayaab type and particles](../nayaab-ad-1/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#nayaab-type-particles) · [MP4](videos/nayaab-type-particles.mp4) | `NayaabAd` | 56.00 s | 1920 x 1080 / 60 |
+| [Nayaab brand launch](../nayaab-ad-2/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#nayaab-brand-launch) · [MP4](videos/nayaab-brand-launch.mp4) | `NayaabBrandLaunch` | 60.07 s | 1920 x 1080 / 60 |
+| [Nayaab Parisian Love spot](../nayaab-ad-3/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#nayaab-parisian-love) · [MP4](videos/nayaab-parisian-love.mp4) | `NayaabAd-16x9` | 52.00 s | 1920 x 1080 / 30 |
+| [Seedhe Maut director's cut](../seedhemaut-1/edit/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#seedhemaut-edit) · [MP4](videos/seedhemaut-edit.mp4) | `DirectorsCut` | 33.43 s | 720 x 1280 / 30 |
+| [Bayaan 16:9 launch ad](../seedhemaut-1/edit/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#bayaan-launch-ad) · [MP4](videos/bayaan-launch-ad.mp4) | `BayaanAdV2` | 35.00 s | 1920 x 1080 / 30 |
+| [Nayaab Bangalore POV ad](../that%20ad/remotion-ad/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#nayaab-bangalore-pov) · [MP4](videos/nayaab-bangalore-pov.mp4) | `NayaabBangaloreAd` | 61.63 s | 1920 x 1080 / 24 |
+| [Yashraj-inspired Nayaab ad](../yashraj-inspired-1/nayaab-ad-remotion/) | [▶ Watch](https://saqib40.github.io/nayaab-ads/#yashraj-inspired) · [MP4](videos/yashraj-inspired.mp4) | `NayaabAd` | 34.00 s | 1920 x 1080 / 24 |
 
 Exports use H.264, CRF 22, 4:2:0 (`yuv420p`), and AAC audio at the compositions' original dimensions and frame rates.
 MP4 container durations can be slightly longer than the video timeline because of audio encoding.
